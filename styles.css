@@ -158,7 +158,7 @@ section{scroll-margin-top:68px}
 .tab-lead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1023px){
   .tab-lead{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:flex;align-items:flex-end;gap:10px;margin:0 0 24px;font-weight:500;line-height:1.45}
-  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224y) 33% 15%/250% auto no-repeat}
+  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z) 33% 15%/250% auto no-repeat}
   .tab-lead span{padding:12px 16px;border:1px solid #CFCFCF;border-radius:18px 18px 18px 5px}
 }
 /* responsibilities, from the biggest to the smallest */
@@ -218,10 +218,7 @@ section{scroll-margin-top:68px}
 .pe h3{font-size:1.5rem;font-weight:600;line-height:1.2;letter-spacing:-.025em;margin:0 0 6px}
 .pe-org{margin:0 0 16px;font-weight:500}
 .pe-org > span:not([lang]){color:var(--muted);font-weight:400}
-.pe-d{margin:0;max-width:60ch;color:var(--ink-2)}
-.pe-ms{list-style:none;margin:24px 0 0;padding:0;max-width:64ch}
-.pe-ms li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:6px 0;font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
-.pe-ms .d{color:var(--muted)}
+.pe-d{margin:0;max-width:44ch;font-size:1.1875rem;line-height:1.5;color:var(--ink-2)}
 
 /* not pinned (phones, short screens, reduced motion): a plain list */
 .path:not(.pinned) .pe{padding:28px 0;border-top:1px solid var(--line)}
@@ -269,7 +266,7 @@ section{scroll-margin-top:68px}
 .chat-top b{display:block;font-weight:600;line-height:1.35}
 .chat-top div > span{font-size:.875rem;color:#A6A6A6}
 /* her face, from the same picture as the hero */
-.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224y) 33% 15%/250% auto no-repeat}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z) 33% 15%/250% auto no-repeat}
 .thread{display:flex;flex-direction:column;gap:8px;padding:24px 0}
 .msg{position:relative;align-self:flex-start;max-width:88%}
 .msg.me{align-self:flex-end}
@@ -366,6 +363,5 @@ section{scroll-margin-top:68px}
   .contact{padding-top:88px}
   .duties{gap:16px}
   .duties li{grid-template-columns:1fr;gap:0}
-  .pe-ms li{grid-template-columns:1fr;gap:0}
   .see a{margin-left:0;margin-right:14px}
 }
