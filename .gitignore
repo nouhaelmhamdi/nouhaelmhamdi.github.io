@@ -1,0 +1,25 @@
+# Only the website is published (GitHub Pages). Everything else in this folder (photos, recordings, videos,
+# backups, test pages, old character attempts, build tools) stays on this PC: ignore all, then allow the site.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/styles.css
+!/cv/
+/cv/*
+!/cv/CV_Nouha_El_Mhamdi_EN.pdf
+!/cv/CV_Nouha_El_Mhamdi_FR.pdf
+!/js/
+/js/*
+!/js/rig.js
+!/js/rig-live.js
+!/img/
+/img/*
+!/img/rig/
+/img/rig/*
+!/img/rig/base.webp
+!/img/rig/brows.png
+!/img/rig/face.webp
+!/img/rig/hands_mask.png
+!/img/rig/rig.json
+!/img/rig/rig.png

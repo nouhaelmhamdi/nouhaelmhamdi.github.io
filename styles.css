@@ -1,0 +1,371 @@
+/* Nouha El Mhamdi, portfolio.
+   Minimal: one family (Geist), black / white / grey. Hierarchy comes from size, weight and space; the only
+   image is her. Sizes: .875 / 1 / 1.125 / 1.5 rem and the display sizes. */
+:root{
+  --bg:#FFFFFF;
+  --ink:#111111;
+  --ink-2:#3D3D3D;
+  --muted:#6B6B6B;
+  --line:#E6E6E6;
+  --sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1180px;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#BDBDBD transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+h1,h2,h3,.lede{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+em{font-style:normal}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+
+/* Language switching: every bilingual text carries lang="en" / lang="fr" */
+html[lang="en"] body [lang="fr"],
+html[lang="fr"] body [lang="en"]{display:none !important}
+
+.wrap{width:min(var(--wrap), 100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h2{font-weight:600;font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.05;letter-spacing:-.04em;margin:0}
+.lede{color:var(--muted);max-width:56ch;margin:14px 0 0;font-size:1.125rem;line-height:1.5}
+
+/* Placeholder for facts still to confirm: deliberately visible */
+.tbc{font-size:.875rem;color:#555;outline:1px dashed #BDBDBD;outline-offset:-1px;padding:.15em .5em;border-radius:5px;white-space:nowrap}
+
+/* tools as one plain line of text */
+.stack{margin-top:20px;font-size:.875rem;line-height:1.6;color:var(--muted)}
+.stack > span:not(:last-child)::after{content:", "}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .2s,box-shadow .2s}
+.nav.scrolled{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{font-weight:600;letter-spacing:-.02em;font-size:1.125rem;text-decoration:none}
+.brand i{display:none}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0 8px 0 auto;padding:0}
+.nav ul a{display:block;text-decoration:none;font-size:.875rem;color:var(--muted);padding:10px 0;transition:color .15s}
+.nav ul a.active{color:var(--ink)}
+.lang{display:flex}
+.lang button{font:500 .875rem/1 var(--sans);border:0;background:none;color:var(--muted);padding:12px 7px;cursor:pointer;transition:color .15s}
+.lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:.35em}
+.nav-cv{font:500 .875rem/1 var(--sans);text-decoration:none;color:var(--bg);background:var(--ink);padding:11px 16px;border-radius:999px;transition:transform .16s var(--ease),background .2s,color .2s}
+.nav-cv:active{transform:scale(.97)}
+.menu-btn{display:none}
+@media (hover:hover){.nav ul a:hover,.lang button:hover{color:var(--ink)}.nav-cv:hover{background:#333}}
+
+/* over the dark contact section */
+.nav.on-dark.scrolled{background:var(--ink);box-shadow:0 1px 0 #2A2A2A}
+.nav.on-dark .brand,.nav.on-dark ul a.active,.nav.on-dark .lang button[aria-pressed="true"]{color:#fff}
+.nav.on-dark ul a,.nav.on-dark .lang button{color:#A6A6A6}
+.nav.on-dark .nav-cv{background:#fff;color:var(--ink)}
+.nav.on-dark .menu-btn{color:#fff}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;font:500 1rem/1 var(--sans);text-decoration:none;padding:14px 20px;border-radius:999px;border:1px solid var(--ink);transition:transform .16s var(--ease),background .15s,color .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.btn-primary:hover{background:#333}.btn-ghost:hover{background:var(--ink);color:var(--bg)}}
+
+/* ---------- Hero ---------- */
+/* --ph = portrait height. Everything around her is placed from it, so the name stays tucked behind her at any size. */
+.hero{position:relative;--ph:calc(min(100svh, 1000px) - 64px);--pH:min(calc(var(--ph) * .854), 720px);--pW:calc(var(--pH) * 809 / 720);--pT:calc(64px + var(--ph) - var(--pH))}
+.hero-stage{position:relative;height:calc(var(--ph) + 64px);min-height:620px;overflow:hidden}
+.portrait{position:absolute;left:50%;bottom:0;height:var(--pH);aspect-ratio:809/720;transform:translateX(-50%);z-index:2;cursor:pointer;outline-offset:-8px}
+.portrait-img,.portrait-canvas{position:absolute;inset:0;width:100%;height:100%}
+.portrait-img{transition:opacity .35s}
+.portrait-canvas{opacity:0;transition:opacity .35s}
+.portrait.live .portrait-canvas{opacity:1}
+.portrait.live .portrait-img{opacity:0}
+/* the desk melts into the white page on both sides */
+.portrait::before,.guide::before,.portrait::after,.guide::after{content:"";position:absolute;z-index:1;bottom:0;height:14%;pointer-events:none}
+.portrait::before,.guide::before{left:0;width:16%;background:linear-gradient(to right, #fff 45%, rgba(255,255,255,0))}
+.portrait::after,.guide::after{right:0;width:17%;background:linear-gradient(to right, rgba(255,255,255,0), #fff 10%)}
+
+/* one giant line across the page; her head rises in front of it */
+.hero-name{position:absolute;left:0;right:0;top:calc(var(--pT) + var(--pH) * .1 - .855em);margin:0;z-index:1;pointer-events:none;text-align:center;white-space:nowrap;font-weight:600;font-size:min(11.9vw, calc((var(--pT) + var(--pH) * .1 - 84px) / .72));line-height:1;letter-spacing:-.045em}
+.hero-name span{display:inline-block}
+
+/* her two roles, one on each side of the desk */
+.hero-stage{--m:max(24px, min(calc((100vw - var(--wrap)) / 2), calc(50vw - var(--pW) * .41 - 258px)));--rf:clamp(1.25rem,1.9vw,1.75rem)}
+.hero-role{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:60px;height:2.3em;margin:0;pointer-events:none;font-size:var(--rf);font-weight:600;line-height:1.15;letter-spacing:-.025em}
+.r1,.r2{position:absolute;top:0;white-space:nowrap;pointer-events:auto}
+.r1{left:0}
+.r2{right:0;text-align:right}
+.amp{display:none}
+.hero-line{position:absolute;z-index:3;left:var(--m);top:calc(100% - 60px - var(--rf) * 1.15 + 8px);width:200px;margin:0;font-size:1rem;line-height:1.4;color:var(--ink-2)}
+
+/* her messages beside her head, one under another */
+.says{position:absolute;z-index:4;left:63%;top:19%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:11px 15px;font-weight:500;font-size:.9375rem;line-height:1.35;opacity:0;transform:translateY(8px) scale(.95);transform-origin:0 100%;transition:opacity .2s,transform .3s var(--ease);pointer-events:none;white-space:nowrap}
+.bubble.show{opacity:1;transform:none}
+.bubble:empty::after{content:"\200b"}
+
+/* stacked hero: tablets, phones and tall windows */
+@media (max-width:1023px), (max-aspect-ratio:1/1){
+  .hero{--ph:min(56svh, 620px)}
+  .hero-stage{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:92px 24px 0;overflow:visible}
+  .hero-name{position:static;order:1;white-space:normal;font-size:clamp(3.6rem,17.5vw,8rem);line-height:.88}
+  .hero-name span{display:block}
+  .portrait{position:relative;order:2;left:auto;transform:none;margin-top:-2%;height:auto;width:min(100%, calc(var(--ph) * 809 / 720))}
+  .says{left:auto;right:0;top:12%;width:236px}
+  .hero-role{position:static;order:3;height:auto;margin-top:20px;font-size:1.5rem;text-align:center}
+  .r1,.r2{position:static;white-space:normal}
+  .amp{display:inline}
+  .hero-line{position:static;order:4;width:auto;margin-top:10px;text-align:center}
+  .hero-role br{display:none}
+}
+
+/* ---------- What I do: she looks at the role that is open ---------- */
+section{scroll-margin-top:68px}
+.sec{padding:128px 0 144px}
+.roles{position:relative;padding:112px 0 128px}
+.roles-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+.guide{position:relative;aspect-ratio:809/720;width:100%;margin-top:28px}
+.guide img,.guide canvas{position:absolute;inset:0;width:100%;height:100%}
+.guide canvas{opacity:0}
+.guide.live canvas{opacity:1}
+.guide.live img{opacity:0}
+
+.tab{position:relative;border-top:1px solid var(--line)}
+.tab:last-child{border-bottom:1px solid var(--line)}
+.tab-h{margin:0;font:inherit}
+.tab-head{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:0;border:0;background:none;font:inherit;color:var(--muted);text-align:left;cursor:pointer;transition:color .2s}
+.tab.open .tab-head{color:var(--ink)}
+.tab-t{font-weight:600;font-size:1.5rem;line-height:1.2;letter-spacing:-.025em}
+.tab-s{display:none}
+.tab-x,.proj-x{position:relative;flex:none;width:14px;height:14px}
+.tab-x::before,.tab-x::after,.proj-x::before,.proj-x::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .25s var(--ease)}
+.tab-x::after,.proj-x::after{transform:rotate(90deg)}
+.tab.open .tab-x::after,.proj[open] .proj-x::after{transform:rotate(0)}
+@media (hover:hover){.tab-head:hover{color:var(--ink)}}
+.tab-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s .4s}
+.tab.open .tab-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--ease),visibility 0s}
+.tab-inner{min-height:0;overflow:hidden}
+.tab-pad{padding:0 0 28px;opacity:0;transition:opacity .2s}
+.tab.open .tab-pad{opacity:1;transition:opacity .3s .08s}
+/* her own words, one phrase per role. Desktop: she says it, in a bubble beside her head; the copy in the role is for
+   screen readers. Smaller screens: a message with her face, inside the role */
+.say{position:absolute;left:59%;bottom:63%;width:calc(41% + 36px);display:grid;align-items:end;font-size:.9375rem;font-weight:500;line-height:1.4;z-index:1}
+.say p{grid-area:1/1;justify-self:start;margin:0;padding:12px 16px;background:var(--bg);border:1px solid #CFCFCF;border-radius:18px 18px 18px 5px;opacity:0;transform:translateY(6px) scale(.97);transform-origin:0 100%;transition:opacity .12s,transform .3s var(--ease)}
+.roles-grid:has([data-tab="0"].open) [data-say="0"],
+.roles-grid:has([data-tab="1"].open) [data-say="1"],
+.roles-grid:has([data-tab="2"].open) [data-say="2"],
+.roles-grid:has([data-tab="3"].open) [data-say="3"]{opacity:1;transform:none;transition:opacity .2s .1s,transform .3s var(--ease) .1s}
+.tab-lead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:1023px){
+  .tab-lead{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:flex;align-items:flex-end;gap:10px;margin:0 0 24px;font-weight:500;line-height:1.45}
+  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224w) 33% 15%/250% auto no-repeat}
+  .tab-lead span{padding:12px 16px;border:1px solid #CFCFCF;border-radius:18px 18px 18px 5px}
+}
+/* responsibilities, from the biggest to the smallest */
+.duties{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.duties li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:24px;font-size:.9375rem;line-height:1.5}
+.duties b{font-weight:600}
+.duties p{margin:0;color:var(--ink-2)}
+.see{margin:10px 0 0;font-size:.875rem;color:var(--muted)}
+.see a{display:inline-block;padding:4px 0;margin-left:12px;color:var(--ink);font-weight:500}
+.see a:first-of-type{margin-left:4px}
+
+/* desktop: the section is pinned and the scroll walks through the four roles */
+.roles.pinned{height:calc(100vh * (2 + var(--n) * .5));padding:0}
+.roles.pinned .roles-pin{position:sticky;top:0;height:100vh;padding-top:calc(68px + 6vh);opacity:calc(1 - var(--fade,0))}
+.roles.pinned .roles-grid{height:calc(100vh - 68px - 6vh);grid-template-rows:100%}
+.roles.pinned .roles-side{height:100%;display:flex;flex-direction:column}
+.roles.pinned .guide{width:min(100%, calc((100vh - 68px - 6vh - 150px) * 809 / 720));margin-top:auto}
+@media (min-width:1024px){.roles:not(.pinned) .roles-side{position:sticky;top:100px}}
+/* how far the scroll is inside the open role */
+.roles.pinned .tab.open::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+
+/* ---------- My path: a layer slides up over the roles, then stays: the scroll moves the line and swaps year + text ---------- */
+.path{position:relative;z-index:3}
+.roles.pinned + .path{margin-top:-100vh}
+.path-pin{position:relative;padding:96px 0 40px;background:var(--bg);border-top:1px solid var(--line)}
+.path-head{margin-bottom:48px}
+.path.pinned{height:calc(100vh + var(--n) * 38vh)}
+.path.pinned .path-pin{position:sticky;top:0;height:100vh;padding:calc(68px + 6vh) 0 9vh;display:flex;flex-direction:column}
+.path.pinned .path-pin > .wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.path.pinned .path-head{margin-bottom:8vh}
+.path.pinned .pt-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) 72px minmax(0,7fr)}
+.pt-years,.pt-line{display:none}
+
+/* left: the year, rolling in place */
+.path.pinned .pt-years{display:block;position:relative;height:clamp(140px,24vh,220px);overflow:hidden}
+.pt-y{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;opacity:0;transform:translateY(30%);transition:opacity .25s,transform .45s var(--ease)}
+.pt-y.past{transform:translateY(-30%)}
+.pt-y.on{opacity:1;transform:none}
+.pt-y b{font-size:clamp(4.5rem,8.4vw,7.75rem);font-weight:600;line-height:.9;letter-spacing:-.04em;margin-left:-.05em;font-feature-settings:"tnum" 1}
+.pt-y > span:not(.tbc){margin-top:14px;color:var(--muted)}
+.pt-y .tbc{font-size:1.125rem;margin-top:4px}
+
+/* centre: the line, its fill descends with the scroll */
+.path.pinned .pt-line{display:block;position:relative;justify-self:start;width:1px;margin:10px 0 0;background:var(--line)}
+.pt-fill{position:absolute;left:-.5px;top:0;width:2px;height:calc(var(--fill,0) * 100%);background:var(--ink)}
+.pt-dot{position:absolute;left:50%;top:calc(var(--i) / (var(--n) - 1) * 100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;padding:0;border-radius:50%;border:1.5px solid #B5B5B5;background:var(--bg);cursor:pointer;transition:border-color .2s,background .2s}
+.pt-dot::before{content:"";position:absolute;inset:-14px}
+.pt-dot.lit{border-color:var(--ink);background:var(--ink)}
+
+/* right: the description, swapping in place */
+.pt-list{list-style:none;margin:0;padding:0;display:grid}
+.path.pinned .pe{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .15s,transform .4s var(--ease),visibility 0s .4s}
+.path.pinned .pe.past{transform:translateY(-16px)}
+.path.pinned .pe.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .45s var(--ease) .06s,visibility 0s}
+.pe-when{display:none}
+.pe-top{font-size:.875rem;color:var(--muted);display:none}
+.pe h3{font-size:1.5rem;font-weight:600;line-height:1.2;letter-spacing:-.025em;margin:0 0 6px}
+.pe-org{margin:0 0 16px;font-weight:500}
+.pe-org > span:not([lang]){color:var(--muted);font-weight:400}
+.pe-d{margin:0;max-width:60ch;color:var(--ink-2)}
+.pe-ms{list-style:none;margin:24px 0 0;padding:0;max-width:64ch}
+.pe-ms li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:6px 0;font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+.pe-ms .d{color:var(--muted)}
+
+/* not pinned (phones, short screens, reduced motion): a plain list */
+.path:not(.pinned) .pe{padding:28px 0;border-top:1px solid var(--line)}
+.path:not(.pinned) .pe-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.pe-when b{font-size:2.25rem;font-weight:600;line-height:1;letter-spacing:-.04em}
+.pe-when > span:not(.tbc){font-size:.9375rem;color:var(--muted)}
+
+/* ---------- Projects: one calm list, details on demand ---------- */
+.projects{margin-top:56px;border-bottom:1px solid var(--line)}
+.proj{border-top:1px solid var(--line);scroll-margin-top:84px;interpolate-size:allow-keywords}
+.proj summary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr) 14px;gap:28px;align-items:center;min-height:84px;padding:18px 0;cursor:pointer;list-style:none}
+.proj summary::-webkit-details-marker{display:none}
+.proj h3{margin:0;font-size:1.25rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.proj-line{line-height:1.45;text-wrap:balance;color:var(--ink-2)}
+.proj-fact{font-size:.875rem;line-height:1.45;color:var(--muted)}
+@media (hover:hover){.proj summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}}
+.proj::details-content{height:0;overflow:clip;transition:height .3s var(--ease),content-visibility .3s allow-discrete}
+.proj[open]::details-content{height:auto}
+.proj-body{padding:8px 0 48px;max-width:74ch}
+.proj-body.has-side{max-width:none;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 72px;align-items:start}
+.pbr{margin:0}
+.pbr dt{font-size:.875rem;font-weight:500;color:var(--muted)}
+.pbr dd{margin:2px 0 18px;color:var(--ink-2)}
+.pbr dd.res{color:var(--ink);font-weight:500}
+.proj .stack{margin-top:4px}
+.calc{font-size:.9375rem;line-height:1.9;color:var(--ink-2);background:#F6F6F6;border-radius:12px;padding:20px 24px}
+.calc .c{color:var(--muted)}
+.calc .k{color:var(--ink);font-weight:600}
+.rtab{width:100%;border-collapse:collapse}
+.rtab td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:500;line-height:1.4}
+.rtab .m{display:block;margin-top:2px;font-size:.875rem;font-weight:400;color:var(--muted)}
+.rtab td.v{padding-left:16px;text-align:right;font-size:1.25rem;letter-spacing:-.02em;white-space:nowrap;font-feature-settings:"tnum" 1}
+.rnote{margin:14px 0 0;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- Contact: a short conversation with a recruiter ---------- */
+.contact{padding:128px 0 40px;background:var(--ink);color:#fff}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:72px;align-items:start}
+.contact h2{font-size:clamp(2.75rem,5.4vw,4.5rem);line-height:1;margin:0 0 22px}
+.contact-sub{color:#BDBDBD;max-width:36ch;font-size:1.125rem;line-height:1.5;margin:0 0 30px}
+.mail-big{display:inline-flex;align-items:center;gap:10px;font-size:clamp(1.05rem,1.7vw,1.375rem);text-decoration:none;border-bottom:1px solid #666;padding:8px 0 6px;transition:border-color .15s}
+.mail-big svg{width:18px;height:18px}
+@media (hover:hover){.mail-big:hover{border-color:#fff}}
+
+.chat-top{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #2E2E2E}
+.chat-top b{display:block;font-weight:600;line-height:1.35}
+.chat-top div > span{font-size:.875rem;color:#A6A6A6}
+/* her face, from the same picture as the hero */
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224w) 33% 15%/250% auto no-repeat}
+.thread{display:flex;flex-direction:column;gap:8px;padding:24px 0}
+.msg{position:relative;align-self:flex-start;max-width:88%}
+.msg.me{align-self:flex-end}
+.msg.me + .msg.hr{margin-top:12px}
+.bub{padding:11px 16px;border-radius:18px;line-height:1.45}
+.msg.hr .bub{background:#262626;color:#EDEDED;border-bottom-left-radius:5px}
+.msg.me .bub{background:#fff;color:var(--ink);border-bottom-right-radius:5px}
+.who{display:none}
+.bub.files,.bub.reach{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+.file,.reach a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;background:#F0F0F0;color:var(--ink);text-decoration:none;font-size:.9375rem;font-weight:500;transition:background .15s}
+@media (hover:hover){.file:hover,.reach a:hover{background:#E0E0E0}}
+.file-ic,.file-t b{display:none}
+.file-t small{font-size:inherit}
+.file svg,.reach svg{width:16px;height:16px}
+.composer{display:flex;gap:8px}
+.composer input{flex:1;min-width:0;padding:12px 18px;border-radius:999px;border:1px solid #444;background:transparent;color:#fff;font:inherit;caret-color:#fff}
+.composer input::placeholder{color:#A6A6A6}
+.composer button{display:inline-flex;align-items:center;gap:8px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 .9375rem var(--sans);cursor:pointer;transition:transform .16s var(--ease)}
+.composer button:active{transform:scale(.97)}
+.composer button svg{width:16px;height:16px}
+.comp-note{margin:10px 0 0;font-size:.875rem;color:#A6A6A6}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:96px;font-size:.875rem;color:#A6A6A6}
+
+/* the conversation plays message by message (space is kept, so nothing jumps) */
+.chat.play .msg{opacity:0;transform:translateY(6px)}
+.chat.play .msg.typing{opacity:1;transform:none}
+.chat.play .msg.shown{opacity:1;transform:none;transition:opacity .2s,transform .3s var(--ease)}
+.dots{display:none}
+.msg.typing .bub{visibility:hidden}
+.msg.typing .dots{position:absolute;bottom:0;left:0;display:flex;gap:4px;padding:15px 16px;border-radius:18px;background:#262626}
+.msg.me.typing .dots{left:auto;right:0}
+.dots i{width:6px;height:6px;border-radius:50%;background:#BDBDBD;animation:dot .8s infinite}
+.dots i:nth-child(2){animation-delay:.1s}
+.dots i:nth-child(3){animation-delay:.2s}
+@keyframes dot{0%,60%,100%{opacity:.35}30%{opacity:1}}
+
+/* the hero text settles once; nothing else fades in on scroll */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after,.proj::details-content{transition:none !important;animation:none !important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-height:1000px) and (min-width:1024px){
+  .roles.pinned .roles-pin{padding-top:calc(68px + 4vh)}
+  .roles.pinned .tab-head{min-height:60px}
+  .roles.pinned .duties{gap:10px}
+  .roles.pinned .stack{margin-top:14px}
+  .roles.pinned .tab-pad{padding-bottom:18px}
+}
+/* small laptops: the open role must fit under the bar, in both languages */
+@media (max-height:880px) and (min-width:1024px){
+  .roles.pinned .roles-pin{padding-top:calc(68px + 20px)}
+  .roles.pinned .roles-grid{height:calc(100vh - 88px)}
+  .roles.pinned .tab-head{min-height:50px}
+  .roles.pinned .tab-t{font-size:1.25rem}
+  .roles.pinned .duties li{font-size:.875rem;line-height:1.4}
+  .roles.pinned .stack{margin-top:10px}
+  .roles.pinned .see{margin-top:4px}
+  .roles.pinned .tab-pad{padding-bottom:12px}
+}
+@media (max-height:760px) and (min-width:1024px){
+  .roles.pinned .duties{gap:6px}
+  .roles.pinned .duties li{line-height:1.35}
+  .roles.pinned .tab-head{min-height:44px}
+  .roles.pinned .stack{display:none}
+}
+
+@media (max-width:1023px){
+  .roles-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .guide{display:none}
+  .proj summary{grid-template-columns:1fr 14px;gap:4px 20px;padding:20px 0}
+  .proj h3,.proj-line,.proj-fact{grid-column:1}
+  .proj-x{grid-column:2;grid-row:1}
+  .proj-body.has-side{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav .wrap{gap:10px}
+  .nav ul{display:none}
+  .nav ul.open{display:block;position:absolute;top:68px;left:0;right:0;margin:0;background:var(--bg);border-block:1px solid var(--line);padding:8px 24px 16px}
+  .nav ul.open a{font-size:1.125rem;padding:12px 0;color:var(--ink)}
+  .nav.on-dark ul.open{background:var(--ink);border-color:#2E2E2E}
+  .nav.on-dark ul.open a{color:#fff}
+  .lang{margin-left:auto}
+  .menu-btn{display:block;border:0;background:none;color:var(--ink);padding:12px 0 12px 6px;font:500 .875rem/1 var(--sans);cursor:pointer}
+  .says{top:3%;width:122px;gap:4px}
+  .bubble{white-space:normal;padding:6px 10px;border-radius:14px 14px 14px 4px;font-size:.75rem}
+  .sec,.roles{padding:88px 0}
+  .path-pin{padding-top:88px}
+  .contact{padding-top:88px}
+  .duties{gap:16px}
+  .duties li{grid-template-columns:1fr;gap:0}
+  .pe-ms li{grid-template-columns:1fr;gap:0}
+  .see a{margin-left:0;margin-right:14px}
+}
