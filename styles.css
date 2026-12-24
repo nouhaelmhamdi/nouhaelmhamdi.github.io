@@ -158,7 +158,7 @@ section{scroll-margin-top:68px}
 .tab-lead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1023px){
   .tab-lead{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:flex;align-items:flex-end;gap:10px;margin:0 0 24px;font-weight:500;line-height:1.45}
-  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z3) 33% 15%/250% auto no-repeat}
+  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z4) 33% 15%/250% auto no-repeat}
   .tab-lead span{padding:12px 16px;border:1px solid #CFCFCF;border-radius:18px 18px 18px 5px}
 }
 /* responsibilities, from the biggest to the smallest */
@@ -229,7 +229,26 @@ section{scroll-margin-top:68px}
 .pe-d{margin:0;max-width:44ch;font-size:1.1875rem;line-height:1.5;color:var(--ink-2)}
 
 /* not pinned (phones, short screens, reduced motion): a plain list */
+/* the Master's steps: a small diploma that unrolls, gets signed, then stamped */
+.dip{position:absolute;right:0;top:50%;width:160px;height:118px;margin-top:-59px;overflow:visible}
+.dip text{font:600 11px var(--sans);letter-spacing:.18em;text-anchor:middle;fill:var(--ink)}
+.dip-l,.dip-sign{fill:none;stroke:#BDBDBD;stroke-width:2;stroke-linecap:round;stroke-dasharray:1}
+.dip-sign{stroke:var(--ink);stroke-width:1.5}
+.dip-seal{transform-origin:124px 80px}
+.path.pinned .has-dip{padding-right:192px}
+.pe.on .dip-paper,.pe.seen .dip-paper{animation:dip-open .5s var(--ease) .1s backwards}
+.pe.on .dip-word,.pe.seen .dip-word{animation:dip-in .25s ease-out .35s backwards}
+.pe.on .dip-l,.pe.seen .dip-l{animation:dip-draw .3s ease-out .42s backwards}
+.pe.on .dip-sign,.pe.seen .dip-sign{animation:dip-draw .45s ease-in-out .5s backwards}
+.pe.on .dip-seal,.pe.seen .dip-seal{animation:dip-stamp .28s cubic-bezier(.3,0,.4,1) .85s backwards}
+@keyframes dip-open{from{clip-path:inset(-2px 50%)}to{clip-path:inset(-2px)}}
+@keyframes dip-in{from{opacity:0}}
+@keyframes dip-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+@keyframes dip-stamp{from{opacity:0;transform:scale(1.7) rotate(-14deg)}60%{opacity:1;transform:scale(.94)}to{transform:none}}
 .path:not(.pinned) .pe{padding:28px 0;border-top:1px solid var(--line)}
+.path:not(.pinned) .has-dip{position:relative}
+.path:not(.pinned) .dip{top:18px;margin:0;width:84px;height:62px}
+@media (prefers-reduced-motion:no-preference){.path:not(.pinned) .has-dip:not(.seen) .dip > *{opacity:0}}
 .path:not(.pinned) .pe-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
 .pe-when b{font-size:2.25rem;font-weight:600;line-height:1;letter-spacing:-.04em}
 .pe-when > span:not(.tbc){font-size:.9375rem;color:var(--muted)}
@@ -274,7 +293,7 @@ section{scroll-margin-top:68px}
 .chat-top b{display:block;font-weight:600;line-height:1.35}
 .chat-top div > span{font-size:.875rem;color:#A6A6A6}
 /* her face, from the same picture as the hero */
-.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z3) 33% 15%/250% auto no-repeat}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z4) 33% 15%/250% auto no-repeat}
 .thread{display:flex;flex-direction:column;gap:8px;padding:24px 0}
 .msg{position:relative;align-self:flex-start;max-width:88%}
 .msg.me{align-self:flex-end}
