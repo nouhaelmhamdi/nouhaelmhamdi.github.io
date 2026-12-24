@@ -158,7 +158,7 @@ section{scroll-margin-top:68px}
 .tab-lead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1023px){
   .tab-lead{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:flex;align-items:flex-end;gap:10px;margin:0 0 24px;font-weight:500;line-height:1.45}
-  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z2) 33% 15%/250% auto no-repeat}
+  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z3) 33% 15%/250% auto no-repeat}
   .tab-lead span{padding:12px 16px;border:1px solid #CFCFCF;border-radius:18px 18px 18px 5px}
 }
 /* responsibilities, from the biggest to the smallest */
@@ -193,7 +193,7 @@ section{scroll-margin-top:68px}
 .pt-years,.pt-line{display:none}
 
 /* left: the year, rolling in place */
-.path.pinned .pt-years{display:block;align-self:center;position:relative;height:clamp(140px,24vh,220px);overflow:hidden}
+.path.pinned .pt-years{display:block;align-self:start;translate:0 calc(var(--c,0px) - 50%);transition:translate .45s var(--ease);position:relative;height:clamp(140px,24vh,220px);overflow:hidden}
 .pt-y{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;transform:translateY(30%);transition:opacity .25s,transform .45s var(--ease)}
 .pt-y.past{transform:translateY(-30%)}
 .pt-y.on{opacity:1;transform:none}
@@ -202,15 +202,23 @@ section{scroll-margin-top:68px}
 .pt-y .tbc{font-size:1.125rem;margin-top:4px}
 
 /* centre: the line, its fill descends with the scroll */
-.path.pinned .pt-line{display:block;position:relative;justify-self:start;width:1px;margin:10px 0 0;background:var(--line)}
-.pt-fill{position:absolute;left:-.5px;top:0;width:2px;height:calc(var(--fill,0) * 100%);background:var(--ink)}
-.pt-dot{position:absolute;left:50%;top:calc(var(--i) / (var(--n) - 1) * 100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;padding:0;border-radius:50%;border:1.5px solid #B5B5B5;background:var(--bg);cursor:pointer;transition:border-color .2s,background .2s}
-.pt-dot::before{content:"";position:absolute;inset:-14px}
+.path.pinned .pt-line{display:block;position:relative;justify-self:start;width:1px;background:var(--line)}
+.pt-fill{position:absolute;left:-.5px;top:0;width:2px;height:calc(var(--fill,0) * 100%);background:var(--ink);transition:height .3s var(--ease)}
+.pt-dot{position:absolute;left:50%;top:calc(var(--i) / (var(--n) - 1) * 100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;padding:0;border-radius:50%;border:1.5px solid #B5B5B5;background:var(--bg);cursor:pointer;transition:top .45s var(--ease),border-color .2s,background .2s}
+.pt-dot::before{content:"";position:absolute;inset:-8px -14px}
 .pt-dot.lit{border-color:var(--ink);background:var(--ink)}
+/* the trail: year and title of each step already passed, in grey, at its point */
+.pt-dot.past{border-color:#8A8A8A;background:#8A8A8A}
+.pt-past{font:500 1rem/1.2 var(--sans);letter-spacing:-.01em;color:var(--muted);opacity:0;visibility:hidden;transition:opacity .15s,color .15s,visibility 0s .15s}
+.pt-dot.past .pt-past{opacity:1;visibility:visible;transition:opacity .35s .15s,color .15s,visibility 0s}
+.pt-past i,.pt-past em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;white-space:nowrap;padding:5px 0}
+.pt-past i{right:calc(100% + 24px)}
+.pt-past em{left:76px}
+@media (hover:hover){.pt-dot.past:hover .pt-past{color:var(--ink)}}
 
 /* right: the description, swapping in place */
 .pt-list{list-style:none;margin:0;padding:0;display:grid}
-.path.pinned .pe{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .15s,transform .4s var(--ease),visibility 0s .4s}
+.path.pinned .pe{grid-area:1/1;align-self:start;translate:0 calc(var(--c,0px) - 50%);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .15s,transform .4s var(--ease),visibility 0s .4s}
 .path.pinned .pe.past{transform:translateY(-16px)}
 .path.pinned .pe.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .45s var(--ease) .06s,visibility 0s}
 .pe-when{display:none}
@@ -266,7 +274,7 @@ section{scroll-margin-top:68px}
 .chat-top b{display:block;font-weight:600;line-height:1.35}
 .chat-top div > span{font-size:.875rem;color:#A6A6A6}
 /* her face, from the same picture as the hero */
-.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z2) 33% 15%/250% auto no-repeat}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261224z3) 33% 15%/250% auto no-repeat}
 .thread{display:flex;flex-direction:column;gap:8px;padding:24px 0}
 .msg{position:relative;align-self:flex-start;max-width:88%}
 .msg.me{align-self:flex-end}
