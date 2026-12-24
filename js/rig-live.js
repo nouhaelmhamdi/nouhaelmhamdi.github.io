@@ -1,5 +1,9 @@
 /* She lives: the hero portrait and the guide beside "What I do", both drawn by the 2D rig (js/rig.js).
 
+   - The guide reads with you: a click in "What I do" and she looks at the spot you clicked, then at you, then back
+     at what you are reading (the line you clicked, or the first line of the role you opened), following it as the
+     page scrolls; with no click, at the open role's first line.
+
    - As a person does: her eyes get to the cursor first, her head follows smoothly, turning toward it (up to ~8
      degrees) and nodding with it up or down (6 up, 9 down), with hardly any tilt; it breathes a little.
      Her eyes follow the cursor, at the speed of real eyes. (One picture holds no side of her face, so a real turn
@@ -87,7 +91,7 @@
 
   // ---- assets (shared by the hero and the guide); V changes with every rebuild of img/rig, so no browser mixes
   // a new page with old files ----
-  var V = '?v=20261224w';
+  var V = '?v=20261224x';
   function img(src) {
     return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
   }
@@ -568,27 +572,71 @@
     window.__ready = true;
   }).catch(function () {});
 
-  // ---- the guide beside "What I do": looks at the role that is open ----
-  var gbox = document.getElementById('guide');
+  // ---- the guide beside "What I do": she reads with you ----
+  // A click in the section: she looks at the spot you clicked, then at you, then back at what you are reading (the
+  // line you clicked, or the first line of the role you opened), and keeps following it as the page scrolls. With no
+  // click, she looks at the open role's first line.
+  var gbox = document.getElementById('guide'), rolesSec = document.getElementById('roles');
   if (!gbox) return;
   var gcv = gbox.querySelector('canvas'), guide = null, gvis = false, graf = 0, glast = 0, want = 0;
-  var DIRS = [-26, -8, 14, 32];                       // where each role sits from her head (page angles)
+  var DIRS = [-26, -8, 14, 32];                       // (only if the role's text is not on screen)
+  var LOOK_CLICK = 900, LOOK_YOU = 1100;              // ms on the clicked spot, then on you
+  var clickAt = -1e9, clickPt = null, reading = null;
+  function openLead() {                               // the open role's first line on screen (its lead is hidden
+    var t = document.querySelector('#roles .tab.open');   // on wide screens: her bubble says it)
+    if (!t) return null;
+    var c = t.querySelectorAll('.tab-lead, li, .tab-pad > p');
+    for (var i = 0; i < c.length; i++) {
+      var r = c[i].getBoundingClientRect();
+      if (r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight) return c[i];
+    }
+    return t.querySelector('.tab-head');
+  }
+  function readPoint() {                              // where the reading is: the start of its first lines
+    var el = reading && document.contains(reading) ? reading : openLead();
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > innerHeight) {
+      if (el === reading) { reading = null; return readPoint(); }
+      return null;
+    }
+    return { x: r.left + Math.min(r.width / 2, 150), y: r.top + Math.min(r.height / 2, 22) };
+  }
   function gframe(now) {
     graf = 0;
     if (!gvis || !guide) return;
     var dt = Math.min(0.05, (now - glast) / 1000 || 0.016); glast = now;
-    guide.lookDir(DIRS[want], 30);
+    var since = now - clickAt, p;
+    if (since < LOOK_CLICK && clickPt) guide.lookAtPoint(clickPt.x, clickPt.y);
+    else if (since < LOOK_CLICK + LOOK_YOU) { guide.g.yaw = 0; guide.g.pitch = 0; }      // at you
+    else if ((p = readPoint())) guide.lookAtPoint(p.x, p.y);
+    else guide.lookDir(DIRS[want], 30);
     try { guide.update(now, dt); guide.render(); }
     catch (err) { gbox.classList.remove('live'); console.error('guide', err); return; }
     gbox.classList.add('live');
     graf = requestAnimationFrame(gframe);
   }
   function gwake() { if (!graf && gvis && guide) { glast = performance.now(); graf = requestAnimationFrame(gframe); } }
-  window.nouhaGuide = { lookAt: function (i) { want = Math.max(0, Math.min(DIRS.length - 1, i)); gwake(); } };
+  // a role opened (a click or the page's scroll through the roles): reading moves to it
+  window.nouhaGuide = { lookAt: function (i) { want = Math.max(0, Math.min(DIRS.length - 1, i)); reading = null; gwake(); } };
+  if (rolesSec) rolesSec.addEventListener('click', function (e) {
+    if (gbox.contains(e.target)) return;
+    var el = e.target.closest && e.target.closest('li, p, h2, .tab-head, .tab-s, a, button');
+    var r = (el || e.target).getBoundingClientRect();
+    var key = !e.detail && !e.clientX && !e.clientY;  // Enter on a role: no pointer spot, the role itself
+    clickPt = key ? { x: r.left + Math.min(r.width / 2, 150), y: r.top + r.height / 2 } : { x: e.clientX, y: e.clientY };
+    clickAt = performance.now();
+    var tab = e.target.closest('.tab');
+    // a role's header: its text once it opens (wide screens scroll to it first); a role closed: its header
+    if (tab && e.target.closest('.tab-head')) reading = rolesSec.classList.contains('pinned') || tab.classList.contains('open') ? null : tab.querySelector('.tab-head');
+    else if (el && !el.matches('h2')) reading = el;
+    gwake();
+  });
   var open = document.querySelector('#roles .tab.open');
   if (open) want = +open.dataset.tab;
   assets.then(function (A) {
     try { guide = new Character(gcv, A); } catch (err) { return; }
+    if (qs.has('debug')) window.__guide = guide;
     new IntersectionObserver(function (e) { gvis = e[0].isIntersecting; gwake(); }).observe(gbox);
   }).catch(function () {});
 })();
