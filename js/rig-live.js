@@ -2,7 +2,8 @@
 
    - The guide follows your focus in "What I do": a click on one of the four roles' titles (only those) and she
      looks at the title you clicked, then at you, then back at that title, following it as the page scrolls; with
-     no click, at the open role's title.
+     no click, at the open role's title. She does not stare at it: she reads it a few seconds (2.6-4.2 s), looks up
+     at you a moment (0.9-1.4 s), as if she saw you reading too, goes back to it, and so on.
 
    - As a person does: her eyes get to the cursor first, her head follows smoothly, turning toward it (up to ~8
      degrees) and nodding with it up or down (6 up, 9 down), with hardly any tilt; it breathes a little.
@@ -91,7 +92,7 @@
 
   // ---- assets (shared by the hero and the guide); V changes with every rebuild of img/rig, so no browser mixes
   // a new page with old files ----
-  var V = '?v=20261224z5';
+  var V = '?v=20261225a';
   function img(src) {
     return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
   }
@@ -575,12 +576,17 @@
   // ---- the guide beside "What I do": she follows your focus, one of the four roles ----
   // A click on a role's title (nothing else counts): she looks at the spot you clicked, then at you, then back at that
   // title, and keeps following it as the page scrolls. With no click, she looks at the open role's title.
+  // She reads it a few seconds, looks up at you a moment, goes back to it, and so on (never the same rhythm twice).
   var gbox = document.getElementById('guide'), rolesSec = document.getElementById('roles');
   if (!gbox) return;
   var gcv = gbox.querySelector('canvas'), guide = null, gvis = false, graf = 0, glast = 0, want = 0;
   var DIRS = [-26, -8, 14, 32];                       // (only if the role's text is not on screen)
   var LOOK_CLICK = 900, LOOK_YOU = 1100;              // ms on the clicked spot, then on you
   var clickAt = -1e9, clickPt = null, reading = null;     // reading: the title of the role in focus
+  var READ = [2600, 4200], GLANCE = [900, 1400];      // ms on the title, then on you, again and again
+  var glancing = false, phaseEnd = 0;
+  function rnd(a) { return a[0] + Math.random() * (a[1] - a[0]); }
+  function readAgain(from) { glancing = false; phaseEnd = from + rnd(READ); }   // a new focus: she reads first
   function title(tab) { return tab && (tab.querySelector('.tab-t') || tab.querySelector('.tab-head')); }
   function openLead() { return title(document.querySelector('#roles .tab.open')); }
   function readPoint() {                              // the focus: the start of the role's title
@@ -600,7 +606,11 @@
     var since = now - clickAt, p;
     if (since < LOOK_CLICK && clickPt) guide.lookAtPoint(clickPt.x, clickPt.y);
     else if (since < LOOK_CLICK + LOOK_YOU) { guide.g.yaw = 0; guide.g.pitch = 0; }      // at you
-    else if ((p = readPoint())) guide.lookAtPoint(p.x, p.y);
+    else if ((p = readPoint())) {
+      if (now >= phaseEnd) { glancing = !glancing; phaseEnd = now + rnd(glancing ? GLANCE : READ); }
+      if (glancing) { guide.g.yaw = 0; guide.g.pitch = 0; }                       // up at you a moment
+      else guide.lookAtPoint(p.x, p.y);
+    }
     else guide.lookDir(DIRS[want], 30);
     try { guide.update(now, dt); guide.render(); }
     catch (err) { gbox.classList.remove('live'); console.error('guide', err); return; }
@@ -610,7 +620,7 @@
   function gwake() { if (!graf && gvis && guide) { glast = performance.now(); graf = requestAnimationFrame(gframe); } }
   // a role opened (a click on its title, or the page's scroll through the roles): the focus moves to its title
   var tabsEls = rolesSec ? [].slice.call(rolesSec.querySelectorAll('.tab')) : [];
-  window.nouhaGuide = { lookAt: function (i) { want = Math.max(0, Math.min(DIRS.length - 1, i)); reading = title(tabsEls[i]) || null; gwake(); } };
+  window.nouhaGuide = { lookAt: function (i) { want = Math.max(0, Math.min(DIRS.length - 1, i)); reading = title(tabsEls[i]) || null; readAgain(performance.now()); gwake(); } };
   if (rolesSec) rolesSec.addEventListener('click', function (e) {
     var head = e.target.closest && e.target.closest('.tab-head');
     if (!head || !rolesSec.contains(head)) return;      // only the four roles' titles
@@ -619,6 +629,7 @@
     clickPt = key ? { x: r.left + Math.min(r.width / 2, 150), y: r.top + r.height / 2 } : { x: e.clientX, y: e.clientY };
     clickAt = performance.now();
     reading = title(head.closest('.tab'));
+    readAgain(clickAt + LOOK_CLICK + LOOK_YOU);
     gwake();
   });
   var open = document.querySelector('#roles .tab.open');
@@ -626,6 +637,10 @@
   assets.then(function (A) {
     try { guide = new Character(gcv, A); } catch (err) { return; }
     if (qs.has('debug')) window.__guide = guide;
-    new IntersectionObserver(function (e) { gvis = e[0].isIntersecting; gwake(); }).observe(gbox);
+    new IntersectionObserver(function (e) {
+      var was = gvis; gvis = e[0].isIntersecting;
+      if (gvis && !was) readAgain(performance.now());     // back in view: she starts on the text
+      gwake();
+    }).observe(gbox);
   }).catch(function () {});
 })();
