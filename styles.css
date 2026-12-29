@@ -71,10 +71,11 @@ h2{font-weight:600;font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.05;letter-
 @media (hover:hover){.btn-primary:hover{background:#333}.btn-ghost:hover{background:var(--ink);color:var(--bg)}}
 
 /* ---------- Hero ---------- */
-/* --ph = portrait height. Everything around her is placed from it, so the name stays tucked behind her at any size. */
-.hero{position:relative;--ph:calc(min(100svh, 1000px) - 64px);--pH:min(calc(var(--ph) * .854), 720px);--pW:calc(var(--pH) * 809 / 720);--pT:calc(64px + var(--ph) - var(--pH))}
-.hero-stage{position:relative;height:calc(var(--ph) + 64px);min-height:620px;overflow:hidden}
-.portrait{position:absolute;left:50%;bottom:0;height:var(--pH);aspect-ratio:809/720;transform:translateX(-50%);z-index:2;cursor:pointer;outline-offset:-8px}
+/* The link preview's layout (img/preview.jpg): name, roles and line on the left, her on the right.
+   --nf = size of the name; it is about 4.5 times as wide, and she starts right after it. */
+.hero{position:relative;--ph:calc(min(100svh, 1000px) - 64px);--m:max(24px, calc((100vw - var(--wrap)) / 2));--nf:min(8vw, 7.5rem, calc(var(--ph) * .19));--pL:calc(var(--m) + var(--nf) * 4.5 + 32px);--pH:min(var(--ph), 760px, calc((100vw - var(--pL)) * 720 / 809))}
+.hero-stage{position:relative;height:calc(var(--ph) + 64px);min-height:520px;padding:64px 0 0 var(--m);overflow:hidden;display:grid;grid-template-columns:max-content;grid-template-rows:1fr auto auto auto 1fr}
+.portrait{position:absolute;left:var(--pL);bottom:0;height:var(--pH);aspect-ratio:809/720;z-index:2;cursor:pointer;outline-offset:-8px}
 .portrait-img,.portrait-canvas{position:absolute;inset:0;width:100%;height:100%}
 .portrait-img{transition:opacity .35s}
 .portrait-canvas{opacity:0;transition:opacity .35s}
@@ -85,38 +86,30 @@ h2{font-weight:600;font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.05;letter-
 .portrait::before,.guide::before{left:0;width:16%;background:linear-gradient(to right, #fff 45%, rgba(255,255,255,0))}
 .portrait::after,.guide::after{right:0;width:17%;background:linear-gradient(to right, rgba(255,255,255,0), #fff 10%)}
 
-/* one giant line across the page; her head rises in front of it */
-.hero-name{position:absolute;left:0;right:0;top:calc(var(--pT) + var(--pH) * .1 - .855em);margin:0;z-index:1;pointer-events:none;text-align:center;white-space:nowrap;font-weight:600;font-size:min(11.9vw, calc((var(--pT) + var(--pH) * .1 - 84px) / .72));line-height:1;letter-spacing:-.045em}
-.hero-name span{display:inline-block}
-
-/* her two roles, one on each side of the desk */
-.hero-stage{--m:max(24px, min(calc((100vw - var(--wrap)) / 2), calc(50vw - var(--pW) * .41 - 258px)));--rf:clamp(1.25rem,1.9vw,1.75rem)}
-.hero-role{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:60px;height:2.3em;margin:0;pointer-events:none;font-size:var(--rf);font-weight:600;line-height:1.15;letter-spacing:-.025em}
-.r1,.r2{position:absolute;top:0;white-space:nowrap;pointer-events:auto}
-.r1{left:0}
-.r2{right:0;text-align:right}
-.amp{display:none}
-.hero-line{position:absolute;z-index:3;left:var(--m);top:calc(100% - 60px - var(--rf) * 1.15 + 8px);width:200px;margin:0;font-size:1rem;line-height:1.4;color:var(--ink-2)}
+.hero-name{grid-row:2;margin:0;z-index:1;font-weight:600;font-size:var(--nf);line-height:.95;letter-spacing:-.05em;white-space:nowrap}
+.hero-name span{display:block}
+.hero-role{grid-row:3;z-index:3;margin:calc(var(--nf) * .32) 0 0;font-size:calc(var(--nf) * .31);font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.r2{display:block}
+.hero-role br{display:none}
+.hero-line{grid-row:4;z-index:3;width:calc(var(--nf) * 3.7);margin:calc(var(--nf) * .16) 0 0;font-size:max(1.125rem, calc(var(--nf) * .21));line-height:1.35;color:var(--ink-2);text-wrap:balance}
 
 /* her messages beside her head, one under another */
 .says{position:absolute;z-index:4;left:63%;top:19%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
 .bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:11px 15px;font-weight:500;font-size:.9375rem;line-height:1.35;opacity:0;transform:translateY(8px) scale(.95);transform-origin:0 100%;transition:opacity .2s,transform .3s var(--ease);pointer-events:none;white-space:nowrap}
 .bubble.show{opacity:1;transform:none}
+@media (min-width:1024px) and (max-width:1180px){.bubble{white-space:normal;max-width:190px}}
 .bubble:empty::after{content:"\200b"}
 
 /* stacked hero: tablets, phones and tall windows */
 @media (max-width:1023px), (max-aspect-ratio:1/1){
   .hero{--ph:min(56svh, 620px)}
   .hero-stage{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:92px 24px 0;overflow:visible}
-  .hero-name{position:static;order:1;white-space:normal;font-size:clamp(3.6rem,17.5vw,8rem);line-height:.88}
-  .hero-name span{display:block}
-  .portrait{position:relative;order:2;left:auto;transform:none;margin-top:-2%;height:auto;width:min(100%, calc(var(--ph) * 809 / 720))}
+  .hero-name{order:1;text-align:center;letter-spacing:-.045em;white-space:normal;font-size:clamp(3.6rem,17.5vw,8rem);line-height:.88}
+  .portrait{position:relative;order:2;left:auto;margin-top:-2%;height:auto;width:min(100%, calc(var(--ph) * 809 / 720))}
   .says{left:auto;right:0;top:12%;width:236px}
-  .hero-role{position:static;order:3;height:auto;margin-top:20px;font-size:1.5rem;text-align:center}
-  .r1,.r2{position:static;white-space:normal}
-  .amp{display:inline}
-  .hero-line{position:static;order:4;width:auto;margin-top:10px;text-align:center}
-  .hero-role br{display:none}
+  .hero-role{order:3;margin-top:20px;font-size:1.5rem;line-height:1.15;text-align:center}
+  .r2{display:inline}
+  .hero-line{order:4;width:auto;margin-top:10px;font-size:1rem;line-height:1.4;text-align:center}
 }
 
 /* ---------- What I do: she looks at the role that is open ---------- */
@@ -158,7 +151,7 @@ section{scroll-margin-top:68px}
 .tab-lead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1023px){
   .tab-lead{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:flex;align-items:flex-end;gap:10px;margin:0 0 24px;font-weight:500;line-height:1.45}
-  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261225a) 33% 15%/250% auto no-repeat}
+  .tab-lead::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261228a) 33% 15%/250% auto no-repeat}
   .tab-lead span{padding:12px 16px;border:1px solid #CFCFCF;border-radius:18px 18px 18px 5px}
 }
 /* responsibilities, from the biggest to the smallest */
@@ -301,7 +294,7 @@ section{scroll-margin-top:68px}
 .chat-top b{display:block;font-weight:600;line-height:1.35}
 .chat-top div > span{font-size:.875rem;color:#A6A6A6}
 /* her face, from the same picture as the hero */
-.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261225a) 33% 15%/250% auto no-repeat}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:#EDEDED url(img/rig/base.webp?v=20261228a) 33% 15%/250% auto no-repeat}
 .thread{display:flex;flex-direction:column;gap:8px;padding:24px 0}
 .msg{position:relative;align-self:flex-start;max-width:88%}
 .msg.me{align-self:flex-end}
