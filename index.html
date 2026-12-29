@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261228a">
+<link rel="stylesheet" href="styles.css?v=20261229m">
 <script>
   // Language before first paint: ?lang= > saved choice > English
   (function(){var q=new URLSearchParams(location.search).get('lang');var s=null;try{s=localStorage.getItem('lang')}catch(e){}
@@ -75,7 +75,7 @@
     </h1>
 
     <div class="portrait" id="portrait" role="button" tabindex="0" aria-label="Portrait of Nouha: press to say hi">
-      <img class="portrait-img" src="img/rig/base.webp?v=20261228a" width="1699" height="1512" alt="Illustrated portrait of Nouha El Mhamdi wearing headphones, working on a laptop at a desk" fetchpriority="high">
+      <img class="portrait-img" src="img/rig/base.webp?v=20261229m" width="1699" height="1512" alt="Illustrated portrait of Nouha El Mhamdi wearing headphones, working on a laptop at a desk" fetchpriority="high">
       <canvas class="portrait-canvas" id="portraitCanvas" aria-hidden="true"></canvas>
       <div class="says" id="bubble" aria-hidden="true"></div>
     </div>
@@ -86,18 +86,13 @@
 
 </section>
 
-<!-- ================= ROLES (pinned: scroll opens one role at a time) ================= -->
+<!-- ================= ROLES (on desktop the section stays while the scroll glides through the four roles) ================= -->
 <section class="roles" id="roles" style="--n:4" aria-labelledby="roles-title">
   <div class="roles-pin" id="rolesPin">
     <div class="wrap roles-grid">
       <div class="roles-side">
         <h2 id="roles-title"><span lang="en">What I do</span><span lang="fr">Ce que je fais</span></h2>
         <p class="lede"><span lang="en">Four roles, from the business need to production.</span><span lang="fr">Quatre rôles, du besoin métier à la production.</span></p>
-        <div class="guide" id="guide" aria-hidden="true">
-          <img src="img/rig/base.webp?v=20261228a" width="1699" height="1512" alt="" loading="lazy">
-          <canvas></canvas>
-          <div class="say"><p data-say="0"><span lang="en">I build AI that runs in production, and I keep every result factual and explainable.</span><span lang="fr">Je construis l'IA qui tourne en production, et je garde chaque résultat factuel et explicable.</span></p><p data-say="1"><span lang="en">Give me a problem and I own it, until the solution is live.</span><span lang="fr">Confiez-moi un problème&nbsp;: je m'en charge jusqu'à ce que la solution soit en production.</span></p><p data-say="2"><span lang="en">I turn what clients need into something the team can build.</span><span lang="fr">Je transforme le besoin des clients en quelque chose que l'équipe peut construire.</span></p><p data-say="3"><span lang="en">I make sure what ships is right, and that it stays right in production.</span><span lang="fr">Je m'assure que ce qui part en production est juste, et le reste.</span></p></div>
-        </div>
       </div>
 
       <div class="tabs">
@@ -109,7 +104,7 @@
             <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-0" role="region" aria-labelledby="role-0-h"><div class="tab-inner"><div class="tab-pad">
-            <p class="tab-lead"><span lang="en">I build AI that runs in production, and I keep every result factual and explainable.</span><span lang="fr">Je construis l'IA qui tourne en production, et je garde chaque résultat factuel et explicable.</span></p>
+            <div class="detail">
             <ol class="duties">
               <li><b><span lang="en">Wrote 45 detection rules</span><span lang="fr">Rédaction de 45 règles de détection</span></b><p><span lang="en">Out of hundreds in the product: duplicate payments, unapplied amendments, unclaimed penalties, VAT without proof.</span><span lang="fr">Sur des centaines dans le produit : paiements en double, avenants non appliqués, pénalités non réclamées, TVA sans preuve.</span></p></li>
               <li><b><span lang="en">Built the AI document pipeline</span><span lang="fr">Création du pipeline documentaire IA</span></b><p><span lang="en">OCR reads invoices and contracts, even scans. LLMs (OpenAI, Claude) draft the findings, a human validates.</span><span lang="fr">L'OCR lit factures et contrats, même scannés. Les LLM (OpenAI, Claude) rédigent, un humain valide.</span></p></li>
@@ -119,8 +114,9 @@
               <li><b><span lang="en">Contributed to a RAG copilot</span><span lang="fr">Contribution à un copilote RAG</span></b><p><span lang="en">Anonymised client data before embedding and LLM calls, indexed alert and decision history, and made it warn when context is missing.</span><span lang="fr">Données clients anonymisées avant tout appel à l'IA, décisions passées indexées, alerte si le contexte manque.</span></p></li>
               <li><b><span lang="en">Responsible for AI consumption</span><span lang="fr">Responsable de la consommation IA</span></b><p><span lang="en">I monitor and analyse all OpenAI usage and costs, set the limits, find the gaps and fix them.</span><span lang="fr">Suivi et analyse des usages et coûts OpenAI, limites mises en place, failles trouvées et corrigées.</span></p></li>
             </ol>
-            <div class="stack"><span>Python</span><span>Django/DRF</span><span>LiteLLM</span><span>Claude</span><span>OpenAI</span><span>Groq</span><span>Pydantic</span><span>Qdrant</span><span>Scikit-learn</span><span>XGBoost</span></div>
-            <p class="see"><span lang="en">See</span><span lang="fr">Voir</span> <a href="#p-engine"><span lang="en">Loss detection engine</span><span lang="fr">Moteur de détection de pertes</span></a><a href="#p-documents"><span lang="en">AI document pipeline</span><span lang="fr">Pipeline documentaire IA</span></a><a href="#p-website"><span lang="en">Product website with AI chatbot</span><span lang="fr">Site produit avec chatbot IA</span></a></p>
+            <div class="extras"><div class="stack"><b class="sr"><span lang="en">Tools</span><span lang="fr">Outils</span></b> <span>Python</span><span>Django/DRF</span><span>LiteLLM</span><span>Claude</span><span>OpenAI</span><span>Groq</span><span>Pydantic</span><span>Qdrant</span><span>Scikit-learn</span><span>XGBoost</span></div>
+            <p class="see"><b class="sr"><span lang="en">See</span><span lang="fr">Voir</span></b> <a href="#p-engine"><span lang="en">Loss detection engine</span><span lang="fr">Moteur de détection de pertes</span></a><a href="#p-documents"><span lang="en">AI document pipeline</span><span lang="fr">Pipeline documentaire IA</span></a><a href="#p-website"><span lang="en">Product website with AI chatbot</span><span lang="fr">Site produit avec chatbot IA</span></a></p></div>
+            </div>
           </div></div></div>
         </article>
 
@@ -132,7 +128,7 @@
             <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-1" role="region" aria-labelledby="role-1-h"><div class="tab-inner"><div class="tab-pad">
-            <p class="tab-lead"><span lang="en">Give me a problem and I own it, until the solution is live.</span><span lang="fr">Confiez-moi un problème&nbsp;: je m'en charge jusqu'à ce que la solution soit en production.</span></p>
+            <div class="detail">
             <ol class="duties">
               <li><b><span lang="en">Led the product end to end</span><span lang="fr">Pilotage du produit de bout en bout</span></b><p><span lang="en">From the client's need to the release: user stories, priorities and what goes into each version.</span><span lang="fr">Du besoin client à la mise en production&nbsp;: user stories, priorités et contenu de chaque version.</span></p></li>
               <li><b><span lang="en">Took part in product decisions</span><span lang="fr">Participation aux décisions produit</span></b><p><span lang="en">Brainstorming with the decision-makers and a voice in what gets built next.</span><span lang="fr">Brainstorming avec les décideurs et une voix dans le choix de ce qu'on construit ensuite.</span></p></li>
@@ -140,8 +136,9 @@
               <li><b><span lang="en">Turned feedback into releases</span><span lang="fr">Des retours aux mises en production</span></b><p><span lang="en">A 22-point team review became 11 tickets, all taken to production.</span><span lang="fr">Une revue d'équipe en 22 points, devenue 11 tickets, tous mis en production.</span></p></li>
               <li><b><span lang="en">Supported a product in real use</span><span lang="fr">Accompagnement d'un produit utilisé</span></b><p><span lang="en">Deployment and evolution of a B2B platform used by 3K+ service providers and 30+ clients.</span><span lang="fr">Déploiement et évolution d'une plateforme B2B utilisée par 3K+ prestataires et 30+ clients.</span></p></li>
             </ol>
-            <div class="stack"><span>Jira</span><span>Confluence</span><span>Figma</span><span>Notion</span><span>Agile</span><span>Scrum</span><span>Kanban</span></div>
-            <p class="see"><span lang="en">See</span><span lang="fr">Voir</span> <a href="#p-platform"><span lang="en">B2B services platform</span><span lang="fr">Plateforme B2B de services</span></a></p>
+            <div class="extras"><div class="stack"><b class="sr"><span lang="en">Tools</span><span lang="fr">Outils</span></b> <span>Jira</span><span>Confluence</span><span>Figma</span><span>Notion</span><span>Agile</span><span>Scrum</span><span>Kanban</span></div>
+            <p class="see"><b class="sr"><span lang="en">See</span><span lang="fr">Voir</span></b> <a href="#p-platform"><span lang="en">B2B services platform</span><span lang="fr">Plateforme B2B de services</span></a></p></div>
+            </div>
           </div></div></div>
         </article>
 
@@ -153,7 +150,7 @@
             <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-2" role="region" aria-labelledby="role-2-h"><div class="tab-inner"><div class="tab-pad">
-            <p class="tab-lead"><span lang="en">I turn what clients need into something the team can build.</span><span lang="fr">Je transforme le besoin des clients en quelque chose que l'équipe peut construire.</span></p>
+            <div class="detail">
             <ol class="duties">
               <li><b><span lang="en">Worked with major prospects and clients</span><span lang="fr">Échanges avec grands prospects et clients</span></b><p><span lang="en">Across sectors and trades: I understand their needs, then explain the product and what it changes for them.</span><span lang="fr">De secteurs et métiers différents : comprendre leurs besoins, expliquer le produit et ce qu'il change pour eux.</span></p></li>
               <li><b><span lang="en">Turned needs into prototypes</span><span lang="fr">Des besoins aux prototypes</span></b><p><span lang="en">Functional, well designed and easy to use, covering the full need. Built and presented in less than a week.</span><span lang="fr">Fonctionnels, soignés et simples à utiliser, ils couvrent tout le besoin. Réalisés et présentés en moins d'une semaine.</span></p></li>
@@ -162,8 +159,9 @@
               <li><b><span lang="en">Led product demos for clients</span><span lang="fr">Démonstrations produit aux clients</span></b><p><span lang="en">Explained technical features in business language and answered questions on reliability and method.</span><span lang="fr">Fonctionnalités techniques expliquées en langage métier, et réponses aux questions sur la fiabilité et la méthode.</span></p></li>
               <li><b><span lang="en">Supported pre-sales</span><span lang="fr">Support avant-vente</span></b><p><span lang="en">Demo accounts by sector, portal guides, sales playbook, presentation script and demo preparation.</span><span lang="fr">Comptes de démo par secteur, guides du portail, guide commercial, script de présentation et préparation des démos.</span></p></li>
             </ol>
-            <div class="stack"><span><span lang="en">Accounts payable</span><span lang="fr">Comptabilité fournisseurs</span></span><span><span lang="en">VAT</span><span lang="fr">TVA</span></span><span><span lang="en">Withholding tax</span><span lang="fr">Retenue à la source</span></span><span><span lang="en">Receivables and collections</span><span lang="fr">Créances et recouvrement</span></span><span><span lang="en">Contracts</span><span lang="fr">Contrats</span></span><span><span lang="en">Bank and account reconciliation</span><span lang="fr">Rapprochements bancaires et de comptes</span></span></div>
-            <p class="see"><span lang="en">See</span><span lang="fr">Voir</span> <a href="#p-engine"><span lang="en">Loss detection engine</span><span lang="fr">Moteur de détection de pertes</span></a><a href="#p-sap"><span lang="en">SAP reconciliation prototype</span><span lang="fr">Prototype de rapprochement SAP</span></a></p>
+            <div class="extras"><div class="stack"><b class="sr"><span lang="en">Fields</span><span lang="fr">Domaines</span></b> <span><span lang="en">Accounts payable</span><span lang="fr">Comptabilité fournisseurs</span></span><span><span lang="en">VAT</span><span lang="fr">TVA</span></span><span><span lang="en">Withholding tax</span><span lang="fr">Retenue à la source</span></span><span><span lang="en">Receivables and collections</span><span lang="fr">Créances et recouvrement</span></span><span><span lang="en">Contracts</span><span lang="fr">Contrats</span></span><span><span lang="en">Bank and account reconciliation</span><span lang="fr">Rapprochements bancaires et de comptes</span></span></div>
+            <p class="see"><b class="sr"><span lang="en">See</span><span lang="fr">Voir</span></b> <a href="#p-engine"><span lang="en">Loss detection engine</span><span lang="fr">Moteur de détection de pertes</span></a><a href="#p-sap"><span lang="en">SAP reconciliation prototype</span><span lang="fr">Prototype de rapprochement SAP</span></a></p></div>
+            </div>
           </div></div></div>
         </article>
 
@@ -175,7 +173,7 @@
             <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-3" role="region" aria-labelledby="role-3-h"><div class="tab-inner"><div class="tab-pad">
-            <p class="tab-lead"><span lang="en">I make sure what ships is right, and that it stays right in production.</span><span lang="fr">Je m'assure que ce qui part en production est juste, et le reste.</span></p>
+            <div class="detail">
             <ol class="duties">
               <li><b><span lang="en">Led product quality on a B2B platform</span><span lang="fr">Pilotage de la qualité d'une plateforme B2B</span></b><p><span lang="en">Tested it end to end, identified anomalies and documented the critical user journeys.</span><span lang="fr">Tests de bout en bout, détection d'anomalies et documentation des parcours critiques.</span></p></li>
               <li><b><span lang="en">Tested functionally and technically</span><span lang="fr">Tests fonctionnels et techniques</span></b><p><span lang="en">Functional testing of the product, plus pytest, Playwright, CI on GitHub and pull-request reviews.</span><span lang="fr">Tests fonctionnels du produit, plus pytest, Playwright, CI sur GitHub et revues de pull requests.</span></p></li>
@@ -183,7 +181,8 @@
               <li><b><span lang="en">Diagnosed production incidents</span><span lang="fr">Diagnostic des incidents</span></b><p><span lang="en">PostgreSQL connections, Gunicorn workers, a corrupted Qdrant base, broken SSE streams.</span><span lang="fr">Connexions PostgreSQL, workers Gunicorn, base Qdrant corrompue, flux SSE interrompus.</span></p></li>
               <li><b><span lang="en">Audited every fix</span><span lang="fr">Audit de chaque correctif</span></b><p><span lang="en">Before/after regression tests that caught silent defects producing neither alerts nor logs.</span><span lang="fr">Tests de non-régression avant/après, qui ont révélé des défauts silencieux sans alerte ni log.</span></p></li>
             </ol>
-            <div class="stack"><span>pytest</span><span>Playwright</span><span>GitHub CI</span><span>Docker</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span></div>
+            <div class="extras"><div class="stack"><b class="sr"><span lang="en">Tools</span><span lang="fr">Outils</span></b> <span>pytest</span><span>Playwright</span><span>GitHub CI</span><span>Docker</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span></div></div>
+            </div>
           </div></div></div>
         </article>
       </div>
@@ -659,10 +658,10 @@
   }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ rv.observe(el); });
 
-  // ---- Roles: pinned on desktop, scroll steps through the four tabs
-  var roles = document.getElementById('roles'), pin = document.getElementById('rolesPin');
+  // ---- Roles: on desktop the scroll glides through the four roles; a click on a name glides to it
+  var roles = document.getElementById('roles');
   var tabs = [].slice.call(roles.querySelectorAll('.tab'));
-  var N = tabs.length, pinned = false, active = -1;
+  var pinned = false, active = -1;
   var pinMQ = window.matchMedia('(min-width: 1200px) and (min-height: 640px)');
 
   function openTab(t, on){
@@ -675,7 +674,6 @@
     tabs.forEach(function(t, k){ openTab(t, k === i); });
     if(window.nouhaGuide) window.nouhaGuide.lookAt(i);
   }
-  function runLength(){ return roles.offsetHeight - 2 * window.innerHeight; }
   function layoutRoles(){
     var want = pinMQ.matches && !reduce.matches;
     if(want === pinned && roles.dataset.mode) return;
@@ -687,8 +685,7 @@
     if(!pinned){
       // phones / reduced motion: a plain accordion, first role open
       tabs.forEach(function(t, k){ openTab(t, k === 0); });
-      pin.style.removeProperty('--cover');
-    }
+    } else setActive(0);
   }
   function toggleStatic(t){
     var willOpen = !t.classList.contains('open');
@@ -701,25 +698,35 @@
       if(top < 76) window.scrollBy({ top: top - 84 });
     }, reduce.matches ? 0 : 580);
   }
-  function goToStep(k){
-    var top = roles.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (k + 0.5) / N * runLength() });
-  }
   tabs.forEach(function(t, k){
     t.querySelector('.tab-head').addEventListener('click', function(){
-      if(pinned) goToStep(k); else toggleStatic(t);
+      if(pinned) goToRole(k); else toggleStatic(t);
     });
   });
-  function updRoles(vh){
+
+  // The scroll only decides which role is wanted. The change itself has its own timing, whatever the scroll speed:
+  // the text fades out, the role changes while nothing is visible, the next text fades in. It always finishes.
+  var OUT = 180, IN = 420, want = 0, shown = 1, rWay = 1, rRaf = 0, rLast = 0;
+  function rolesRun(){ return roles.offsetHeight - document.getElementById('rolesPin').offsetHeight; }
+  function goToRole(k){
+    var top = roles.getBoundingClientRect().top + window.scrollY - 68;
+    window.scrollTo({ top: top + (k + 0.5) / tabs.length * rolesRun() });
+  }
+  function glideRoles(now){
+    var dt = Math.min(34, Math.max(0, now - rLast)), out = active !== want; rLast = now;
+    if(out) rWay = want > active ? 1 : -1;
+    shown = clamp(shown + (out ? -dt / OUT : dt / IN));
+    if(out && !shown){ setActive(want); out = false; }
+    var a = shown * shown * (3 - 2 * shown);
+    roles.style.setProperty('--a', a.toFixed(3));
+    roles.style.setProperty('--y', ((out ? -1 : 1) * rWay * (1 - a) * 20).toFixed(1) + 'px');
+    rRaf = active === want && shown === 1 ? 0 : requestAnimationFrame(glideRoles);
+  }
+  function updRoles(){
     if(!pinned) return;
-    var run = runLength(), y = -roles.getBoundingClientRect().top;
-    var p = clamp(y / run);
-    setActive(Math.min(N - 1, Math.floor(p * N)));
-    tabs.forEach(function(t, k){ t.style.setProperty('--f', clamp(p * N - k).toFixed(3)); });
-    var cover = clamp((y - run) / vh);
-    pin.style.setProperty('--cover', cover.toFixed(3));
-    // blurred behind the glass while it slides, then gone before the path settles
-    pin.style.setProperty('--fade', clamp((cover - 0.55) / 0.45).toFixed(3));
+    var n = tabs.length, p = clamp((68 - roles.getBoundingClientRect().top) / rolesRun());
+    want = Math.min(n - 1, Math.floor(p * n));
+    if(want !== active && !rRaf){ rLast = performance.now(); rRaf = requestAnimationFrame(glideRoles); }
   }
 
   // ---- Path: pinned too; you stay in place while the line descends and the year + description swap
@@ -813,7 +820,7 @@
     ticking = false;
     var vh = window.innerHeight;
     nav.classList.toggle('scrolled', window.scrollY > 20);
-    updRoles(vh); updPath(vh); updSpy(vh); updNavTone();
+    updRoles(); updPath(vh); updSpy(vh); updNavTone();
   }
   function req(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', req, {passive:true});
@@ -852,7 +859,7 @@
 </script>
 
 <!-- ================= Live portrait ================= -->
-<script src="js/rig.js?v=20261228a"></script>
-<script src="js/rig-live.js?v=20261228a"></script>
+<script src="js/rig.js?v=20261229m"></script>
+<script src="js/rig-live.js?v=20261229m"></script>
 </body>
 </html>

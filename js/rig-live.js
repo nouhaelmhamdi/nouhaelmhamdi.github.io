@@ -92,7 +92,7 @@
 
   // ---- assets (shared by the hero and the guide); V changes with every rebuild of img/rig, so no browser mixes
   // a new page with old files ----
-  var V = '?v=20261228a';
+  var V = '?v=20261229m';
   function img(src) {
     return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
   }
