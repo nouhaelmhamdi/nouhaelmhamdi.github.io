@@ -13,6 +13,7 @@
 /js/*
 !/js/rig.js
 !/js/rig-live.js
+!/js/crossing.js
 !/img/
 /img/*
 !/img/preview.jpg
