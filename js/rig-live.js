@@ -503,7 +503,7 @@
   Character.prototype.render = function () { if (this.size()) this.rig.render(); };
 
   // ---- the hero ----
-  var started = false, visible = true, lastMove = -1e9, raf = 0, last = 0, ptr = null;
+  var started = false, visible = true, lost = false, lastMove = -1e9, raf = 0, last = 0, ptr = null;
   var mouse = false;
   window.addEventListener('pointermove', function (e) { ptr = { x: e.clientX, y: e.clientY }; lastMove = performance.now(); mouse = e.pointerType !== 'touch'; }, { passive: true });
   document.documentElement.addEventListener('mouseleave', function () { mouse = false; });
@@ -533,9 +533,10 @@
   }
   // the cursor gone too far while she followed it: she waits a moment, looks at you, then works
   var FAR_WAIT = 700, FAR_LOOK = 1300, farAt = -1;
+  function wake() { if (visible && !lost && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0;
-    if (!visible) return;
+    if (!visible || lost) return;
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     var moving = ptr && now - lastMove < 2500, near = ptr && reach(ptr);
     var hov = !!(ptr && mouse && onHer(ptr));
@@ -566,10 +567,20 @@
       return;
     }
     if (greetSoon) hero.smileOnce(performance.now(), SOFT_HELLO);
-    new IntersectionObserver(function (e) {
-      visible = e[0].isIntersecting;
-      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    }).observe(box);
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(box);
+    // the browser can lose its graphics memory (the computer slept, the graphics card restarted) and empties the canvas:
+    // then her still picture shows, and she is built again from the pictures as soon as the graphics are back
+    function gone(e) {
+      if (e.type === 'webglcontextlost') e.preventDefault();     // (without this, WebGL never comes back)
+      lost = true; started = false; box.classList.remove('live');
+    }
+    function back() {
+      try { hero = new Character(canvas, A, true); } catch (err) { return; }     // (the still picture stays)
+      if (qs.has('debug')) window.__rig = hero;
+      lost = false; wake();
+    }
+    ['webglcontextlost', 'contextlost'].forEach(function (n) { canvas.addEventListener(n, gone); });
+    ['webglcontextrestored', 'contextrestored'].forEach(function (n) { canvas.addEventListener(n, back); });
     window.__ready = true;
   }).catch(function () {});
 

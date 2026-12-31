@@ -548,7 +548,7 @@
   // t = 0 is the moment the hands meet. Then, in seconds: they let go, the visitor turns around, both walk on to the side the visitor came from
   var LET_GO = 5, TURN = 5.5, ME_GO = 6.02, YOU_GO = 6.16;
   var YOU = meeting(61, K, 24, 1.5, 89.5, 0.6, [1, 1]), BACK = meeting(59, K, 24, -1.5, 89.5, 0.6, [0.5, 0.85]), ME = meeting(57, K, 14, 0.5, 90.4, 1, [0.8, 0.95]);
-  var W, H, k, t = -3.2, round = 0, A = 0, B = 0;   // one round runs from -A to B
+  var W, H, dpr, k, t = -3.2, round = 0, A = 0, B = 0;   // one round runs from -A to B
   // the sentence is read from the page, where it stays for screen readers. With a letter that is not in ABC, the plain text is shown
   var text = foot.querySelector('.walk-line'), big = document.createElement('div'), told = [];
   [].forEach.call(text.querySelectorAll('span[lang]'), function(span){
@@ -561,9 +561,10 @@
   if(told.every(function(q){ return q[1].every(function(half){ return half[0][0].split('').every(function(l){ return l === ' ' || ABC[l]; }); }); })){
     big.className = 'walk-big'; big.setAttribute('aria-hidden', 'true'); text.parentNode.insertBefore(big, text); text.className = 'sr';
   }
+  function sharp(){ return Math.min(2, window.devicePixelRatio || 1); }   // pixels of the screen for one of the page
   function layout(){
-    var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; if(!W) return;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); k = (H - 12) / 188;
+    var r = cv.getBoundingClientRect(); dpr = sharp(); W = r.width; H = r.height; if(!W) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); k = (H - 12) / 188;
     var out = W / 2 / k + 70;   // from here on they are outside
     A = 0.35 + (out - HALF) / 57 / PACE; B = ME_GO + (2.3 + (out + HALF - ME.end) / G) / PACE + 0.9;
     if(big.className) told.forEach(function(q){ q[0].innerHTML = sentence(q[1], big.offsetWidth, big.offsetHeight, Math.round(70 * k + (W < 600 ? 7 : 11))); });
@@ -572,7 +573,10 @@
   function steps(stop, go){ return K + REST + PACE * (Math.min(0, t - stop) + Math.max(0, t - go)); }
   function span(a, b){ return ease((t - a) / (b - a)); }
   function paint(){
-    if(!W) return; c.clearRect(0, 0, W, H);
+    if(!W) return;
+    // the whole canvas is wiped and its scale set again for every picture. After a sleep or a restart of the graphics card the
+    // browser gives the canvas back with all its settings lost: set only once, the people were too small and left a trail on the right
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(dpr, 0, 0, dpr, 0, 0);
     var ground = H - 2, mid = W / 2, clock = t + round * (A + B);
     LANES.forEach(function(l){
       // in one round a lane moves on by exactly one loop: the gap is always there when the two meet. Not more than five in a loop, so nobody is seen twice
@@ -585,7 +589,7 @@
       }
     });
     // the others stay a little paler, so the eye goes to the two who meet
-    c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(255,255,255,.42)'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+    c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(255,255,255,.42)'; c.fillRect(0, 0, W + 1, H + 1); c.globalCompositeOperation = 'source-over';
     // the handshake: two short series of shakes, while they smile, nod and greet each other
     function shake(q){ return q > 0 && q < 2.4 ? -Math.sin(TAU * 1.7 * q) * Math.exp(-1.15 * q) : 0; }
     var give = span(-0.85, 0) * (1 - span(LET_GO, LET_GO + 0.5)), dy = 3.6 * shake(t) + 2.8 * shake(t - 2.5), grip = [HALF - WRIST, HIGH + dy], wink = clock + 4100;
@@ -619,7 +623,7 @@
   var seen = 0, begun = 0, raf = 0, last = 0;
   function frame(now){
     raf = 0; if(!seen) return; if(still.matches){ redo(); return; }   // the loop sees the setting before the browser reports it
-    begun = 1;
+    begun = 1; if(sharp() !== dpr) layout();   // the window was moved to another screen
     t += Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; if(t > B){ t -= A + B; round++; }
     paint(); raf = requestAnimationFrame(frame);
   }
@@ -628,4 +632,5 @@
   new IntersectionObserver(function(es){ var e = es[es.length - 1]; seen = e.isIntersecting && (begun || e.intersectionRatio > 0.55); go(); }, { threshold: [0, 0.6] }).observe(cv);
   new ResizeObserver(redo).observe(cv);
   still.addEventListener('change', function(){ redo(); go(); });
+  cv.addEventListener('contextrestored', function(){ redo(); go(); });
 })();
