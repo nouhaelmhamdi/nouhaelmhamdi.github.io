@@ -1,4 +1,4 @@
-// The footer. People walk past, each going their own way. In the middle, the visitor and Nouha (black hijab, pink coat)
+// The footer. People walk past, each going their own way. In the middle, the visitor and Nouha (black hijab, short pink shirt, a laptop at the side)
 // walk towards each other, stop and shake hands. Then the visitor turns around, and they walk on together to the visitor's side
 // and talk. Then it starts again. Behind them stands one big faint sentence. A flat drawing, only in black, grey, white and pink.
 // One canvas at the very end of the page, drawn only while it is on screen. Reduced motion: one still picture.
@@ -91,13 +91,13 @@
     }
     return [L, R];
   }
-  // the ink runs along both sides and the cuff, from point "from" on: the shoulder itself has no line
-  function tube(q, a, r, col, from, open, seam){
+  // the ink runs along both sides and the cuff, from point "from" on: the shoulder itself has no line. back: the line at the back starts at the shoulder
+  function tube(q, a, r, col, from, open, seam, back){
     var L = q[0], R = q[1], i;
     c.beginPath(); c.moveTo(L[0][0], L[0][1]); for(i = 1; i <= N; i++) c.lineTo(L[i][0], L[i][1]); for(i = N; i >= 0; i--) c.lineTo(R[i][0], R[i][1]);
     c.closePath(); c.fillStyle = col; c.fill(); c.beginPath(); c.arc(a[0], a[1], r, 0, TAU); c.fill(); if(from < 0) return;
     c.beginPath(); c.moveTo(L[from][0], L[from][1]); for(i = from + 1; i <= N; i++) c.lineTo(L[i][0], L[i][1]);
-    if(open) c.moveTo(R[N][0], R[N][1]); for(i = open ? N - 1 : N; i >= from; i--) c.lineTo(R[i][0], R[i][1]);
+    if(open) c.moveTo(R[N][0], R[N][1]); for(i = open ? N - 1 : N; i >= (back ? 0 : from); i--) c.lineTo(R[i][0], R[i][1]);
     c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = LW; c.stroke();
     if(seam){ c.save(); c.clip(seam.path); c.strokeStyle = seam.col; c.lineWidth = 0.9; c.stroke(); c.restore(); }   // on black cloth the sleeve gets a grey line
   }
@@ -110,9 +110,11 @@
     if(kind === 'sneaker'){
       ink(path([[-5.4, -3], [-6.2, 0, -7.4, 2.5, -7, 6], [2, 6.4], [12, 6.3], [19.4, 6], [20, 3.4, 17.6, 2.2, 14.4, 1.4], [11, 0.6, 8, -1.6, 5.6, -4]]), col);
       ink(path([[-7.2, 5], [-7.8, 7.2, -7.2, 8, -6, 8], [4, 8], [12, 8], [19, 8], [20.8, 8, 21, 6, 19.6, 4.9], [14, 5.4], [4, 5.4]]), sole);
-    } else if(kind === 'slim'){   // a finer trainer
-      ink(path([[-5, -3.4], [-5.8, 0, -6.8, 2.4, -6.4, 6.2], [2, 6.6], [11, 6.5], [16.4, 6.2], [17, 4.2, 15, 3, 12.4, 2], [9.4, 0.8, 7.2, -1.6, 5, -4.2]]), col, 1.2);
-      ink(path([[-6.7, 5.8], [-7.1, 7.4, -6.7, 8, -5.5, 8], [4, 8], [11, 8], [16.4, 8], [17.8, 8, 18, 6.8, 17, 5.9], [12, 6.2], [4, 6.2]]), sole, 1.1);
+    } else if(kind === 'slim'){   // a longer trainer with laces
+      ink(path([[-5.6, -3.4], [-6.2, 0, -7.4, 2.4, -7.2, 5.6], [2, 6.2], [12, 6], [20.4, 5.4], [20.6, 2.6, 18.2, 1.2, 14.6, 0.6], [10.6, 0, 8, -2, 5.6, -4.6]]), col, 1.2);
+      ink(path([[-7.3, 4.6], [-7.8, 7, -7.2, 8, -5.8, 8], [4, 8], [12, 8], [18.6, 8], [21.6, 8, 21.8, 5.8, 20.6, 4.4], [13, 5.8], [4, 5.4]]), sole, 1.1);
+      line(path([[12.6, 0.8], [14.2, 2, 14.6, 3.6, 14.2, 5.2], [14.6, 3.6, 14.2, 2, 12.6, 0.8]]), G1, 0.6);
+      line(path([[8.2, -0.6], [6.8, 1.2], [8.2, -0.6]]), G1, 0.8); line(path([[10.4, 0.4], [9.2, 2.2], [10.4, 0.4]]), G1, 0.8);
     } else {
       ink(path([[-5.2, -4], [-5.8, 0, -7, 2.5, -6.6, 5.4], [-6.4, 8], [-1, 8], [-0.4, 6.8], [5, 6.8], [10, 8], [19.5, 8], [21.4, 7.4, 20.4, 5.4, 18, 4.4], [13.6, 2.8, 9, 0.4, 5.4, -4.4]]), col);
     }
@@ -199,34 +201,42 @@
     }).join('');
   }
 
-  // ---------- Nouha, after the picture at the top of the page: black hijab with one long end, silver headphones, winged eyes, a belted pink coat, the laptop at the side ----------
-  var HER = {
-    band: P('M-2.4-4C-3.8-8-3.8-11.8-2.6-14.9'),
-    face: P('M6.4-9.8C7.9-8 8.7-5.8 8.4-3.8 8.2-2.6 7.8-1.7 8-.8 8.3.6 9.4 1.6 10.4 2.6 10.9 3.1 10.7 4 9.8 4.1 9.3 4.2 8.9 4.4 8.8 4.9 8.9 5.4 9.3 5.7 9.7 6.1 10.1 6.5 9.9 6.9 9.3 7 9.8 7.3 9.9 7.9 9.3 8.4 8.8 8.8 8.5 9.1 8.6 9.7 8.8 10.8 8.4 11.9 7.2 12.5 5.4 13.3 3 12.6 1 11-.8 9.6-2 7.4-2.6 4.6L-3-8z'),
-    eye: P('M7.4-.9C7.5.1 7.1 1 6.4 1 5.5 1 4.5.5 3.8-.2 4.6-1.5 6.2-1.9 7.4-.9z'), lid: P('M7.6-1.1C6.4-2.3 4.8-1.9 3.8-.3L2.2-1.5'), lash: P('M7.5-1.2L8.8-2.2M6.7-1.7L7.6-2.9'),
-    brow: P('M7.9-4.6C6.6-5.9 5-6.1 2.8-4.7'),
-    lipUp: P('M8.9 5C9.3 5.6 10.1 6.1 9.9 6.6 9.8 6.9 9.3 7 8.9 7 8.1 7 7.1 6.9 6.1 6.5 7.1 6.1 8.1 5.5 8.9 5z'), lipLow: P('M6.1 6.5C7.1 6.9 8.1 7 9.2 7 9.8 7.3 9.8 8 9.2 8.4 8.1 8.7 7 7.8 6.1 6.5z'), smile: P('M6.6 6.7C6 6.6 5.6 6.2 5.4 5.6'),
-    scarf: P('M8.2-8.6C8.2-12.8 4-15.8-1.2-15.8-8.4-15.8-13-10.8-13-4.2-13 .6-11.8 4-10.6 7.6-9.8 10.2-9.9 13-10.4 15.6-5 18.4 2 18.6 7.4 16.6 8 15.2 7.8 13.8 7 13 3.6 12.6 1.3 9.6.7 5.6.2 1.8.3-2.2 1.7-4.8 3-7.2 5.4-8.4 8.2-8.6z'),
-    folds: P('M3.8-13.4C-2.6-12.6-7-9-8.8-3.6M-2-10.2C-5-7.4-6.2-3.4-5.8.8M-9 6.4C-6.8 9.6-3.4 12-.2 12.8'),
-    wrap: P('M-7-62.6C-9.4-59.4-11.8-57-13-53.6-13.6-51-11.6-49-8-48.2-3-47 4.6-47 8.2-49.2 10.4-51 10.2-54.6 9.2-57.4 8.4-59.6 7.6-61.2 6.6-62.4 2-60.6-3-60.8-7-62.6z'), wrapFolds: P('M-8.6-58.6C-4-55.6 3-55.4 8-58M-11-53.4C-6-50.6 2-50.2 8.4-52.8'),
-    end: P('M1.4-53.4C.6-46 1.8-38.6-.2-30 3.2-28.8 7.8-26.6 12-23.6 12.2-34 11.6-44.6 8.8-53z'),
-    // the hand that holds the laptop from below
-    hold: P('M-3-1C-4 1.6-4 4.8-2.7 6.4-1.2 7.8 2 7.9 3.6 6.4 4.8 4.8 4.2 1.4 2.8-1z'), fingers: P('M-1.4 4.4L-1.2 7M.6 4.6L.7 7.4M2.4 4.2L2.7 6.8'),
-    endFolds: P('M4.2-50C4.2-43 4.8-37 3.6-31.4M7.4-49.4C8.6-42 8.8-35 8.8-28.4')
+  // ---------- Nouha, drawn after a picture: a soft black hijab with one long end, a short pink shirt, wide black trousers, white trainers, a laptop at the side ----------
+  var ROSE = '#FDACC5', SEAM = '#86465B', CLOTH = '#242023', FOLD = '#0B0A0B', HER = {
+    // the head: 0, 0 in the middle of the skull
+    face: P('M8.4-5.4C8.4-5.2 8.4-4.7 8.3-4.1C8.3-3.5 8.2-2.3 8.2-1.8C8.2-1.3 8.1-1.3 8.1-1C8.2-.7 8.2-.4 8.3-.1C8.4.2 8.6.5 8.8.8C8.9 1.1 9.2 1.4 9.4 1.7C9.6 2 9.9 2.1 10.1 2.4C10.2 2.6 10.3 2.9 10.3 3.1C10.3 3.3 10.2 3.6 10.1 3.8C9.9 3.9 9.6 4.1 9.4 4.2C9.2 4.3 9 4.4 8.9 4.5C8.8 4.6 8.9 4.8 8.9 4.9C8.9 5.1 9 5.3 9.1 5.5C9.1 5.7 9.3 5.8 9.3 6C9.2 6.1 9.1 6.3 9 6.5C8.9 6.6 8.7 6.8 8.6 6.9C8.6 6.9 8.7 7.2 8.7 7.4C8.8 7.5 8.7 7.7 8.7 7.9C8.6 8 8.5 8.2 8.4 8.3C8.3 8.5 8.1 8.6 8.1 8.8C8 9 8 9.1 8 9.4C8 9.6 8 9.9 8 10.2C7.9 10.4 7.9 10.7 7.8 10.9C7.7 11.2 7.5 11.4 7.2 11.5C7 11.7 6.7 11.8 6.3 11.8C5.9 11.8 5.5 11.7 5 11.6C4.5 11.5 4 11.4 3.4 11.2C2.8 11 2 10.7 1.4 10.4C.8 10 .3 9.6-.2 9.1C-.7 8.5-1.4 7.5-1.7 7.2L-2.2 3.8L2.7-4.1L6.6-7.2L8.4-5.4z'),
+    white: P('M5.85-.82C5.71-.8 5.32-.82 5-.69C4.68-.56 4.13-.15 3.95-.04C3.99.09 4 .52 4.15.75C4.3.97 4.56 1.18 4.87 1.33C5.17 1.49 5.8 1.61 5.98 1.66L5.85-.82z'), lash: P('M7.03-1.15C6.95-1.11 6.77-.94 6.57-.92C6.37-.91 6.11-1.08 5.85-1.05C5.59-1.03 5.31-.89 5-.76C4.69-.62 4.38-.32 4.02-.24C3.66-.15 3.04-.26 2.84-.27'), shut: P('M7.16.35C7.01.43 6.59.72 6.24.81C5.89.9 5.46.95 5.07.88C4.67.8 4.24.53 3.89.35C3.54.18 3.13-.08 2.97-.17'),
+    lidLine: P('M6.47-1.74C6.36-1.76 6.06-1.85 5.82-1.84C5.57-1.82 5.25-1.75 5-1.64C4.75-1.53 4.55-1.36 4.35-1.18C4.14-1 3.86-.67 3.76-.56'), farLash: P('M8.34-.76L9.12-1.15'), brow: P('M7.03-3.05C6.93-3.1 6.69-3.27 6.44-3.34C6.19-3.42 5.89-3.51 5.52-3.51C5.15-3.51 4.64-3.45 4.22-3.34C3.79-3.23 3.18-2.93 2.97-2.85'),
+    lipUp: P('M9.12 5.98C9.01 5.94 8.77 5.72 8.47 5.75C8.16 5.78 7.68 6.05 7.29 6.17C6.9 6.29 6.31 6.42 6.11 6.47C6.31 6.54 6.87 6.86 7.29 6.93C7.7 6.99 8.38 6.87 8.6 6.86L9.12 5.98z'), lipLow: P('M8.53 6.89C8.32 6.91 7.68 7.05 7.29 6.99C6.9 6.94 6.36 6.64 6.18 6.57C6.26 6.72 6.5 7.24 6.7 7.48C6.9 7.73 7.14 7.91 7.35 8.04C7.57 8.17 7.81 8.28 8.01 8.27C8.2 8.25 8.44 8.17 8.53 7.94C8.62 7.71 8.53 7.07 8.53 6.89z'), smile: P('M8.53 6.86C8.35 6.87 7.79 6.95 7.45 6.93C7.11 6.9 6.75 6.79 6.5 6.7C6.26 6.6 6.07 6.42 5.98 6.37'),
+    scarf: P('M8.4-3.1C8.5-3.7 9-6 9-7.2C9.1-8.3 9.1-9.2 8.8-9.9C8.6-10.5 8.5-10.4 7.4-11.2C6.3-12 4.1-13.8 2.2-14.6C.3-15.4-2-15.9-4.1-15.8C-6.2-15.7-8.6-15.2-10.5-14.1C-12.4-13-14.2-11.2-15.5-9.2C-16.8-7.3-17.5-5-18.3-2.3C-19.1.4-20 4.4-20.2 6.8C-20.4 9.2-20.1 10.6-19.7 12.2C-19.3 13.8-18.1 15.6-17.8 16.3C-17.2 16.8-15.7 18.7-13.8 19.3C-11.9 19.9-8.3 19.7-6.4 19.7C-4.4 19.6-3.3 19.4-2.3 18.9C-1.2 18.5-.2 17.4.2 17.1L2.7 11.7C2.3 11.5 1 11.1.4 10.6C-.3 10.2-1 9.9-1.4 9.1C-1.9 8.4-2.1 6.6-2.3 6.1C-1.8 5.1-.3 1.7.5 0C1.4-1.7 2-2.8 3.1-4.3C4.1-5.7 6.2-8 6.8-8.7C7-8.3 7.5-7 7.8-6C8.1-5.1 8.3-3.6 8.4-3.1z'),
+    folds: P('M-1.5-10.3C-1.8-9.7-2.7-7.8-3-6.4C-3.3-5.1-3.4-3.6-3.4-2.3C-3.4-1-3.2.1-3 1.4C-2.8 2.7-2.4 4.1-2.1 5.5C-1.7 6.9-1.5 8.3-.9 9.6C-.4 10.9.8 12.9 1.1 13.5M-9.7-4.6C-9.6-3.7-9.2-.9-8.8.9C-8.3 2.6-7.6 4.4-6.9 6.1C-6.2 7.7-5.4 9.2-4.5 10.7C-3.6 12.3-2.5 14-1.7 15.2C-.9 16.4.2 17.4.5 17.8M-14.7 1C-14.5 1.8-13.8 4.2-13.1 5.9C-12.3 7.5-11.4 9.3-10.3 10.9C-9.2 12.5-7.7 14.3-6.4 15.4C-5.1 16.5-3.7 17-2.4 17.6C-1.2 18.3.5 18.9 1.1 19.1M-17 8.3C-16.9 8.9-16.5 10.6-16.2 11.7C-15.9 12.7-15.3 14-15.1 14.5'),
+    // on the shoulders: 0, 0 is the hip
+    wrap: P('M5.8-59.6C5.7-59.2 5.5-57.9 5.5-57.2C5.5-56.5 5.7-56 6-55.3C6.2-54.6 6.8-53.8 7.2-53C7.6-52.1 8.2-51 8.5-50.2C8.8-49.3 9-48.6 9-47.8C9.1-47.1 9-46.4 8.8-45.8C8.6-45.2 8.3-44.8 7.9-44.5C7.5-44.1 6.9-43.8 6.2-43.7C5.6-43.5 4.7-43.5 3.9-43.6C3.1-43.6 2.4-43.7 1.6-44.1C.7-44.5-.4-45.3-1.2-45.9C-2.1-46.5-2.7-47.1-3.5-47.7C-4.4-48.2-5.4-48.7-6.3-49C-7.2-49.3-8.1-49.6-8.9-49.6C-9.8-49.5-10.7-49.2-11.5-48.7C-12.2-48.2-13-47.6-13.6-46.7C-14.3-45.9-14.8-44.9-15.4-43.6C-15.9-42.3-16.5-39.7-16.8-38.9C-16.9-39.8-17.4-42.1-17.2-44.1C-17.1-46.2-16.4-49.3-15.8-51.2C-15.3-53.1-14.3-54.8-14-55.5C-13.6-56.1-13.8-58.1-11.9-59C-10-59.9-5.6-60.8-2.6-60.9C.3-61 4.4-59.8 5.8-59.6z'),
+    wrapFolds: P('M6-47.5C5.4-47.6 3.9-47.8 2.6-48.4C1.3-49-.4-50.3-1.9-51.2C-3.3-52.1-4.6-53.2-6-53.8C-7.3-54.4-8.9-54.8-10.1-54.7C-11.2-54.7-12.3-54-13-53.6C-13.8-53.2-14.4-52.5-14.7-52.3M-11.4-49.9C-11.8-49.6-13.4-48.9-14.2-48.2C-14.9-47.5-15.6-46.4-16-45.6C-16.5-44.8-16.8-43.6-17-43.2'),
+    end: P('M8.2-45.6C8.6-45 9.8-43.2 10.4-42.1C11.1-41 11.7-40 12.1-39C12.6-37.9 12.8-36.9 13-35.7C13.2-34.6 13.3-33.2 13.3-32C13.3-30.8 13.2-29.7 13-28.3C12.9-26.9 12.5-25.2 12.2-23.6C11.9-22.1 11.6-20.5 11.4-19C11.1-17.4 10.8-15.5 10.7-14.3C10.5-13.1 10.5-12.3 10.4-11.9C10.1-11.8 9.3-11.5 8.6-11.4C7.9-11.4 7-11.4 6.2-11.6C5.5-11.8 4.6-12.1 3.9-12.4C3.3-12.8 2.7-13.2 2.3-13.7C1.9-14.2 1.7-15.1 1.6-15.4C1.8-16.3 2.2-19.1 2.5-20.8C2.8-22.6 3.2-24.4 3.4-25.9C3.7-27.5 4-28.8 4.1-30.1C4.2-31.5 4.3-32.5 4.3-33.9C4.2-35.2 4-36.7 3.7-38.1C3.5-39.4 3.2-40.5 2.8-41.8C2.4-43 1.7-45 1.5-45.6L8.2-45.6z'), endFolds: P('M6.7-42.3C7-41.6 7.8-39.8 8.2-38.5C8.6-37.2 8.7-35.8 8.9-34.4C9-33 9-30.9 9-30.1'),
+    drape: P('M-14.4-56.4C-14.8-55.6-16.3-52.9-17-51.2C-17.6-49.5-18.1-48-18.5-46.4C-18.8-44.7-19.2-42.8-19.3-41.3C-19.4-39.9-19.4-38.9-19.3-37.6C-19.2-36.3-18.9-34.7-18.5-33.3C-18.2-31.9-17.5-30.4-17.1-29.2C-16.7-28-16.3-27.1-16.1-26C-15.9-25-15.9-23.9-15.9-22.7C-16-21.5-16.1-20.3-16.3-19C-16.5-17.7-16.8-16.1-17.1-14.9C-17.3-13.6-17.6-12.4-17.7-11.3C-17.8-10.2-18-9.1-17.9-8.3C-17.7-7.5-17-6.8-16.8-6.5L-11.7-6.1C-11.2-8.4-9.3-14.5-8.6-19.9C-7.9-25.3-7.4-33.4-7.5-38.5C-7.5-43.6-8.7-48.5-8.9-50.5L-14.4-56.4z'),
+    shirt: P('M2.1-47.8C3.1-46.6 7.2-42.9 8.6-40.4C9.9-37.9 9.8-36.4 10.1-32.9C10.4-29.5 10.3-23.5 10.4-19.9C10.6-16.3 10.4-14.6 10.8-11.5C11.2-8.4 12.5-3.1 12.9-1.4C12-1.2 9.7-.4 7.5-.1C5.2.2 1.9.4-.7.4C-3.4.5-6.2.4-8.2.3C-10.3.2-12.2-.1-13-.1C-13-2.2-12.6-7.9-12.7-12.4C-12.7-17-13.4-22.7-13.4-27.3C-13.5-32-13.6-36.7-13-40.4C-12.5-44.1-10.6-48.2-10.1-49.7L2.1-47.8z'),
+    placket: P('M7.1-12.4C7.2-11.5 7.4-8.8 7.6-6.8C7.9-4.9 8.6-1.6 8.8-.5'), pocket: P('M5.2-37.2L-.7-36.8C-.7-36-.7-33.2-.6-32C-.5-30.8-.2-29.8-.2-29.4L2.8-27.6L5.2-28.8'), collar: P('M1.7-44.1L.4-41.8L-3-46.2'),
+    armhole: P('M6 11C5.9 10.4 5.8 8.7 5.7 7.5C5.5 6.2 5.3 4.8 5 3.7C4.7 2.7 4.3 1.9 3.9 1.1C3.5.3 2.9-.6 2.4-1.1C1.9-1.7 1.5-2 .9-2.2C.4-2.5-.2-2.6-.7-2.6C-1.3-2.6-1.9-2.4-2.4-2.1C-3-1.7-3.8-.8-4.1-.6'), cuff: P('M3.4-4.4C2.9-4.3 1.2-4 0-3.9C-1.2-3.8-3.2-3.8-3.8-3.8'),
+    // the hand that holds the laptop from below: 0, 0 is the wrist
+    hold: P('M3-.4C3.3.2 4.2 1.9 4.7 2.8C5.1 3.7 5.3 4.4 5.5 5.2C5.7 6 5.7 6.9 5.6 7.5C5.4 8 4.7 8.2 4.6 8.4C4.5 8.6 4.4 9.4 4.1 9.6C3.8 9.8 3.3 9.8 2.8 9.9C2.3 9.9 1.8 9.9 1.3 9.9C.8 9.8.3 9.7-.2 9.5C-.7 9.3-1.1 9-1.5 8.6C-1.9 8.1-2.4 7.6-2.6 6.9C-2.8 6.2-2.9 5.5-2.9 4.3C-2.9 3.1-2.5.4-2.4-.4L3-.4z'), fingers: P('M3.9 5C4 5.3 4.3 5.8 4.4 6.3C4.5 6.9 4.5 7.9 4.5 8.2'), mark: P('M7.2-4.8C6.2-5.6 4.8-5 4.8-3.3 4.8-1.6 5.9-.4 6.7-.7 7-.8 7.4-.8 7.7-.7 8.5-.4 9.6-1.6 9.6-3.3 9.6-5 8.2-5.6 7.2-4.8zM7.3-5.5C7.2-6.4 7.8-7 8.5-7.1 8.6-6.3 8.1-5.6 7.3-5.5z')
   };
-  function herProfile(p){
-    ink(HER.face, S1, 1.05); dot(4.4, 4, 2.6, 1.7, 'rgba(233,110,140,.4)');
-    if(p.blink) line(P('M7.4.2C6.2 1 4.8.8 3.8-.2L2.4-1'), INK, 1.05);
-    else { fill(HER.eye, W0); dot(6.5, -0.3, 1.05, 1.35, INK); dot(6.8, -0.8, 0.36, 0.4, W0); line(HER.lid, INK, 1); line(HER.lash, INK, 0.6); }
-    line(HER.brow, INK, 1.15); 
-    if(p.talk > 0.12){ fill(HER.lipUp, R4); at(0, 0.4 + 1.5 * p.talk, 0, function(){ fill(HER.lipLow, '#E0708F'); }); dot(7.9, 6.9 + 0.7 * p.talk, 1.5, 0.35 + 0.85 * p.talk, '#7A2E45'); }
-    else { fill(HER.lipUp, R4); fill(HER.lipLow, '#E0708F'); line(HER.smile, '#7A2E45', 0.7); }
-    ink(HER.scarf, K0); line(HER.folds, '#5C575A', 0.85);
-    // the headphones: the band over the hijab, then the ear cup
-    line(HER.band, INK, 3.5); line(HER.band, '#E4E3E7', 1.7);
-    ink(box(-6.6, -5.2, 8.6, 12.2, 4.2), '#D3D2D7', 1.1); ink(box(-5, -3.4, 5.4, 8.6, 2.6), '#F0EFF2', 0.8);
+  function herFace(p){
+    var open = p.talk > 0.12 ? p.talk : 0, g = c.createRadialGradient(3.7, 3.9, 0, 3.7, 3.9, 3.4);
+    line(HER.farLash, INK, 0.5); ink(HER.face, S1, 1); g.addColorStop(0, 'rgba(246,128,150,.42)'); g.addColorStop(1, 'rgba(246,128,150,0)'); c.fillStyle = g; c.fillRect(0.3, 0.5, 6.8, 6.8);
+    line(HER.brow, INK, 0.78);
+    if(p.blink) line(HER.shut, INK, 0.8);
+    else { fill(HER.white, W0); dot(5.98, 0.5, 0.7, 1.38, INK); line(HER.lash, INK, 0.64); line(HER.lidLine, '#CF9A8F', 0.28); }
+    if(open) dot(7.6, 6.9 + 0.75 * open, 1.5, 0.3 + 0.8 * open, '#7A2E45');
+    fill(HER.lipUp, R4); at(0, 1.5 * open, 0, function(){ fill(HER.lipLow, '#E8708F'); }); if(!open) line(HER.smile, '#7A2E45', 0.5);
   }
-  function herHead(o){ head(o, function(){ herProfile(o.p); }); }
+  // the hijab is one piece of cloth: first its line around the head, then the part on the shoulders, then the head again without a line
+  function herHead(o){
+    head(o, function(){ herFace(o.p); line(HER.scarf, INK); });
+    ink(HER.wrap, CLOTH);
+    head(o, function(){ fill(HER.scarf, CLOTH); line(HER.folds, FOLD, 0.85); });
+    line(HER.wrapFolds, FOLD, 0.85);
+  }
 
   // ---------- the visitor's head at any angle, in degrees: -90 = looks left, 0 = looks at the reader, 90 = looks right ----------
   function theirFace(deg, blink, talk){
@@ -311,7 +321,7 @@
 
   // ---------- the people: 0, 0 is the hip, up is negative. Only black, grey, white and pink ----------
   var W0 = '#FFFFFF', K0 = '#1B191A', K1 = '#2E2B2D', G1 = '#7D787B', G2 = '#ABA6A9', G3 = '#D8D4D6', R1 = '#FAD3DF', R2 = '#F4A9C0', R3 = '#E97B9D', R4 = '#C94F77';
-  var S1 = '#F9D6CC', S2 = '#EDB7A8', S3 = '#C68A7B', S4 = '#8C5A50';
+  var S1 = '#FCD5C9', S2 = '#EDB7A8', S3 = '#C68A7B', S4 = '#8C5A50';
   var BUILD = { f: { b: 7.8, f: 7.8, c: 11.8, s: 11.6 }, m: { b: 9.8, f: 9.8, c: 12, s: 13 }, n: { b: 7.2, f: 6.8, c: 10.2, s: 11, k: 11 } };
 
   // a soft line through points
@@ -326,25 +336,25 @@
     function trunk(draw){ at(b.X, -b.Y, lean, draw); }
     // ---- arms ----
     function arm(side, col, o){   // side 0 near, 1 far; everything in the frame of the trunk
-      var sg = side ? 1 : -1, S = [-0.8 + sg * 1.8 * sw, -47.5 + breath], sg2 = sg * sw, th = (-3 + 16 * sg2) * RAD, el = (17 + 9 * sg2) * RAD, U = 30, V = 25;
+      var sg = side ? 1 : -1, q = L.shoulder || [-0.8, -0.8, -47.5], S = [q[side] + sg * (L.shoulder ? 0.9 : 1.8) * sw, q[2] + breath], sg2 = sg * sw, th = (-3 + 16 * sg2) * RAD, el = (17 + 9 * sg2) * RAD, U = o.U || 30, V = o.V || 25;
       th = mix(th, 3 * RAD, st); el = mix(el, 16 * RAD, st);
       if(o.th !== undefined){ th = (o.th + (o.k || 0) * sg2 * 17) * RAD; el = (o.el + (o.k || 0) * sg2 * 8) * RAD; }
       var E = [S[0] + U * Math.sin(th), S[1] + U * Math.cos(th)], H = [E[0] + V * Math.sin(th + el), E[1] + V * Math.cos(th + el)];
       if(o.to && o.w){ var T = local(o.to); H = [mix(H[0], T[0], o.w), mix(H[1], T[1], o.w)]; var dx = H[0] - S[0], dy = H[1] - S[1], d = Math.min(Math.hypot(dx, dy), U + V - 0.1), g = Math.atan2(dx, dy) - Math.acos((U * U + d * d - V * V) / (2 * U * d)); E = [S[0] + U * Math.sin(g), S[1] + U * Math.cos(g)]; }
       if(o.direct) E = [(S[0] + H[0]) / 2, (S[1] + H[1]) / 2];
       var r = Math.atan2(H[1] - E[1], H[0] - E[0]) - Math.PI / 2;
-      return { S: S, E: E, H: H, r: r, hand: function(kind){ at(H[0], H[1], kind === 'fist' ? r : r * 0.72, function(){ if(kind === 'fist'){ ink(FIST, L.skin); line(FIST_LINES, INK, 0.9); } else { ink(HAND, L.skin); line(FINGERS, INK, 0.9); } }); },
+      return { S: S, E: E, H: H, r: r, g: Math.atan2(S[0] - E[0], E[1] - S[1]), hand: function(kind){ at(H[0], H[1], kind === 'fist' ? r : r * 0.72, function(){ if(kind === 'fist'){ ink(FIST, L.skin); line(FIST_LINES, INK, 0.9); } else { ink(HAND, L.skin); line(FINGERS, INK, 0.9); } }); },
         sleeve: function(g){
           var R = L.sleeve;
           if(o.sharp){   // a sharply bent arm: two pieces, with one line around both
             var half = mix(R[0], R[1], 0.5), low = mix(R[1], R[2], 0.5), up = sides(S, mid(S, E), E, [R[0], half, R[1]], 1), fore = sides(E, mid(E, H), H, [R[1], low, R[2]], 1);
             tube(up, S, R[0], col, 3, 1); dot(E[0], E[1], R[1] + LW / 2, R[1] + LW / 2, INK); tube(fore, E, R[1] - LW / 2, col, 2); tube(sides(S, mid(S, E), E, [R[0] - LW / 2, half - LW / 2, R[1] - LW / 2], 1), S, 1, col, -1); return;
           }
-          tube(sides(S, E, H, R, 0.75), S, R[0], col, 3, 0, L.seam && g && { path: g.path, col: L.seam });
+          tube(sides(S, E, H, R, 0.75), S, R[0], col, 3, 0, L.seam && g && { path: g.path, col: L.seam }, o.back);
         } };
     }
     function mid(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
-    [n, f].forEach(function(l){ l.sides = sides(l.hip, l.knee, [l.ankle[0], l.ankle[1] + (L.long || 0)], L.legs, 0.62); });
+    [n, f].forEach(function(l){ var a = [l.ankle[0], l.ankle[1] + (L.long || 0)], w = L.loose || 0, m = mid(l.hip, a); l.sides = sides(l.hip, [mix(l.knee[0], m[0], w), mix(l.knee[1], m[1], w)], a, L.legs, 0.62); });   // loose: wide trousers fall almost straight, the knee only pushes them a little
     function limb(l, col){ shoe(l, L.shoes[0], L.shoes[1], L.shoes[2]); tube(l.sides, l.hip, L.legs[0], col, 0); }
     // ---- a garment from the neck to a hem h centimetres above the ground ----
     function garment(h, col, o){
@@ -378,20 +388,19 @@
   }
   function theirProfile(p){ face(LOOKS.visitor, p); ink(HAIR.bob, '#4A4347'); line(STRANDS.bob, '#9A9297', 0.9); }
   var LOOKS = {
-    nouha: { build: 'n', skin: S1, head: [3.4, -74, 0.94, 2.5], shoes: ['slim', W0, W0], legs: [8.6, 6.2, 6.3], long: 1, sleeve: [5.5, 4.7, 4.1], draw: function(o){
+    nouha: { build: 'n', skin: S1, head: [3, -72, 1, -2], shoes: ['slim', W0, W0], legs: [10, 11.2, 12.2], long: -1, loose: 0.5, sleeve: [6.1, 5.4, 4.2], shoulder: [-8.4, -3, -45.8], draw: function(o){
       // the far arm shakes hands. sign = [x, y, how much]: where this hand is while talking. The near hand holds the laptop
-      var L = this, sign = o.p.sign, far = o.arm(1, '#EE94B0', sign ? { to: o.world(sign[0], sign[1]), w: sign[2] } : { to: o.p.grip, w: o.give }), near = o.arm(0, R2, { th: -5, el: 13, k: 0.3 });
-      o.trunk(function(){ if(o.give < 0.98) far.hand('open'); far.sleeve(); });
-      o.limb(o.f, '#4A4548'); o.limb(o.n, K0);
+      var L = this, sign = o.p.sign, go = 1 - o.st, w = Math.sin(TAU * o.p.s), far = o.arm(1, '#F79FBB', sign ? { to: o.world(sign[0], sign[1]), w: sign[2] } : { to: o.p.grip, w: o.give }), near = o.arm(0, ROSE, { th: -7 * go, el: 5, k: 0.35, U: 26, V: 23, back: 1 });
+      function cuff(a){ at(a.H[0], a.H[1], a.r, function(){ line(HER.cuff, SEAM, 0.95); }); }
+      o.trunk(function(){ if(o.give < 0.98) far.hand('open'); far.sleeve(); cuff(far); });
+      o.limb(o.f, '#322D30'); o.limb(o.n, CLOTH); seam(o.n.sides);
       o.trunk(function(){
-        var g = o.garment(46, R2, { flare: 3.4, straight: 1 });
-        line(P('M-2.4-18.6C-3.6-2-5.4 14-7 31M5.8-18.6C6.6-2 8 18 10.4 40'), '#D7839F', 0.95);
-        c.save(); c.clip(g.path); fill(P('M-20-23.6H20V-19H-20z'), R3); line(P('M-20-23.6H20M-20-19H20'), INK, 0.9); c.restore(); line(g.path, INK);
-        // the laptop hangs from the hand, at the side
-        at(near.H[0], near.H[1], 0.06 - near.r * 0.3, function(){ ink(box(-12.6, -15.6, 27, 18.6, 2), '#DEDDE1'); line(P('M-12.2.6H14'), INK, 0.75); });
-        at(near.H[0], near.H[1], near.r * 0.5, function(){ ink(HER.hold, L.skin, 1.1); line(HER.fingers, INK, 0.75); }); near.sleeve();
-        ink(HER.wrap, K0); line(HER.wrapFolds, '#5C575A', 0.85); 
-        at(5, -53, (0.07 + 0.05 * Math.sin(TAU * o.p.s)) * (1 - o.st), function(){ c.translate(-5, 53); ink(HER.end, K0); line(HER.endFolds, '#5C575A', 0.85); });   // it moves a little with the walk
+        ink(HER.shirt, ROSE); line(HER.pocket, SEAM, 0.95); line(HER.collar, SEAM, 0.95); line(HER.placket, SEAM, 0.95);
+        // both ends of the hijab move a little with the walk: the one at the back goes with the arm
+        at(-14, -54, 0.45 * Math.max(0, near.g), function(){ c.translate(14, 54); ink(HER.drape, CLOTH); });
+        at(5, -50, (0.01 + 0.035 * w) * go - 0.06 * o.st, function(){ c.translate(-5, 50); ink(HER.end, CLOTH); line(HER.endFolds, FOLD, 0.85); });
+        at(near.H[0], near.H[1], near.r + 0.04, function(){ ink(box(-13.2, -13.8, 28.3, 20.5, 2.8), '#C6C5C9'); fill(HER.mark, W0); ink(HER.hold, L.skin, 1.15); line(HER.fingers, INK, 0.8); });
+        near.sleeve(); cuff(near); at(near.S[0], near.S[1], near.g, function(){ line(HER.armhole, SEAM, 0.95); });
         herHead(o);
       });
     } },
@@ -498,6 +507,8 @@
         at(0, -3, 0, function(){ head(o, function(){ c.scale(1.34, 1.34); c.translate(0, -1.5); face(L, o.p); ink(HAIR.crop, '#5A4A50'); line(STRANDS.crop, '#A3959B', 0.9); ink(EAR, L.skin, 1); }); }); near.hand('open'); near.sleeve(); });
     } }
   };
+  // the line down the side of a trouser leg
+  function seam(q){ c.beginPath(); for(var i = 0; i <= N; i++) c.lineTo((q[0][i][0] + q[1][i][0]) / 2, (q[0][i][1] + q[1][i][1]) / 2); c.strokeStyle = '#474145'; c.lineWidth = 0.7; c.stroke(); }
   function scarf(col){ ink(P('M-7.4-58C-2-54.6 4-54.8 8.6-57.4L10.6-51C4-47.2-4-47-10-50.4z'), col); line(P('M-7.6-54C-2-51.4 4-51.4 9.4-53.8'), INK, 0.85); }
   // a jacket open on a white shirt
   function suit(o, h, col, seam, tie){
@@ -536,7 +547,7 @@
   var K = 5, PACE = 1.75, HALF = 45, WRIST = 11.5, HIGH = -104;   // steps per second, centimetres
   // t = 0 is the moment the hands meet. Then, in seconds: they let go, the visitor turns around, both walk on to the side the visitor came from
   var LET_GO = 5, TURN = 5.5, ME_GO = 6.02, YOU_GO = 6.16;
-  var YOU = meeting(61, K, 24, 1.5, 89.5, 0.6, [1, 1]), BACK = meeting(59, K, 24, -1.5, 89.5, 0.6, [0.5, 0.85]), ME = meeting(57, K, 23, 0.5, 89.9, 1, [0.72, 0.95]);
+  var YOU = meeting(61, K, 24, 1.5, 89.5, 0.6, [1, 1]), BACK = meeting(59, K, 24, -1.5, 89.5, 0.6, [0.5, 0.85]), ME = meeting(57, K, 14, 0.5, 90.4, 1, [0.8, 0.95]);
   var W, H, k, t = -3.2, round = 0, A = 0, B = 0;   // one round runs from -A to B
   // the sentence is read from the page, where it stays for screen readers. With a letter that is not in ABC, the plain text is shown
   var text = foot.querySelector('.walk-line'), big = document.createElement('div'), told = [];
@@ -614,12 +625,7 @@
   }
   function go(){ if(seen && !raf && !still.matches){ last = performance.now(); raf = requestAnimationFrame(frame); } }
   function redo(){ layout(); if(still.matches) t = 1; paint(); }
-  // the Feedback button never stands in front of the people: as they come up, it goes up with them
-  var button = document.getElementById('fbOpen'), near = false;
-  function lift(){ if(button) button.style.setProperty('--lift', (near ? Math.round(Math.max(0, Math.min(H, window.innerHeight - cv.getBoundingClientRect().top))) : 0) + 'px'); }
-  window.addEventListener('scroll', function(){ if(near) lift(); }, { passive: true });
-  window.addEventListener('resize', lift);
-  new IntersectionObserver(function(es){ var e = es[es.length - 1]; near = e.isIntersecting; seen = near && (begun || e.intersectionRatio > 0.55); lift(); go(); }, { threshold: [0, 0.6] }).observe(cv);
+  new IntersectionObserver(function(es){ var e = es[es.length - 1]; seen = e.isIntersecting && (begun || e.intersectionRatio > 0.55); go(); }, { threshold: [0, 0.6] }).observe(cv);
   new ResizeObserver(redo).observe(cv);
   still.addEventListener('change', function(){ redo(); go(); });
 })();
