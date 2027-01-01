@@ -21,7 +21,9 @@ h1,h2,h3,.lede{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 em{font-style:normal}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
-button,a,summary{-webkit-tap-highlight-color:transparent}
+button,a,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* the height of the screen while the bars of the browser show (index.html reads it) */
+.screen{position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
 
 /* Language switching: every bilingual text carries lang="en" / lang="fr" */
 html[lang="en"] body [lang="fr"],
@@ -51,15 +53,15 @@ h2{font-weight:600;font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.05;letter-
 .reach a > svg,.pill > svg{width:20px;height:20px}
 /* phone and email are icons. Pointing at one, or a click, shows the number or the address; a click copies it too, then the two sheets become a tick */
 [data-copy]{position:relative}
-.tip{position:absolute;z-index:1;top:calc(100% + 8px);left:50%;display:grid;grid-template-columns:auto 16px;align-items:center;column-gap:10px;height:40px;padding:0 12px 0 14px;border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 24px rgba(0,0,0,.14);font-size:.9375rem;font-weight:500;line-height:1;white-space:nowrap;translate:var(--tip,-50%) -4px;opacity:0;pointer-events:none;transition:opacity .14s,translate .2s var(--ease)}
+.tip{position:absolute;z-index:1;top:calc(100% + 8px);left:50%;display:grid;grid-template-columns:auto 16px;align-items:center;column-gap:10px;height:40px;padding:0 12px 0 14px;border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 24px rgba(0,0,0,.14);font-size:.9375rem;font-weight:500;line-height:1;white-space:nowrap;transform:translateX(var(--tip,-50%));translate:0 -4px;opacity:0;pointer-events:none;transition:opacity .14s,translate .2s var(--ease)}
 .tip b{position:absolute;clip-path:inset(50%);visibility:hidden}      /* "Copied", for screen readers */
 .tip .ic{grid-area:1/2;width:16px;height:16px;color:#6B6B6B;transition:opacity .15s,scale .25s var(--ease)}
 .tip .ic:last-child{color:#15803D;stroke-width:2.8;opacity:0;scale:.5}
-:is([data-copy]:focus-visible,.done) .tip{opacity:1;translate:var(--tip,-50%) 0}
+:is([data-copy]:focus-visible,.done) .tip{opacity:1;translate:0 0}
 .done .tip b{visibility:visible}
 .done .tip .ic{opacity:0}
 .done .tip .ic:last-child{opacity:1;scale:1}
-@media (hover:hover){[data-copy]:hover .tip{opacity:1;translate:var(--tip,-50%) 0}}
+@media (hover:hover){[data-copy]:hover .tip{opacity:1;translate:0 0}}
 /* center: the pages of the site */
 .nav ul{grid-column:2;display:flex;gap:4px;margin:0;padding:0;list-style:none}
 .nav ul a{display:flex;align-items:center;height:44px;padding:0 14px;color:var(--muted);white-space:nowrap;transition:color .2s}
@@ -76,6 +78,7 @@ html[lang="en"] [data-set-lang="en"],html[lang="fr"] [data-set-lang="fr"]{displa
 /* the CV: white glass like the folders, the arrow falls when pointed at */
 .nav-cv{display:flex;align-items:center;gap:12px;height:44px;padding:0 5px 0 20px;border-radius:999px;background:linear-gradient(170deg,#FFFFFF,#F9F9FB 55%,#F3F4F7);box-shadow:0 0 0 1px rgba(40,46,58,.13),inset 0 1px 0 #fff,0 1px 2px rgba(30,34,44,.06),0 6px 14px -5px rgba(30,34,44,.2);white-space:nowrap;transition:transform .16s var(--ease)}
 .nav-cv:active{transform:scale(.97)}
+:is(.reach a,.lang button,.menu-btn,.fb-open):active{background:#F1F1F1}
 .cv-dot{position:relative;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;overflow:hidden}
 .cv-dot .ic{position:absolute;inset:0;margin:auto;width:19px;height:19px;stroke-width:2.1;transition:transform .35s var(--ease)}
 .cv-dot .ic:last-child{transform:translateY(-34px)}
@@ -93,6 +96,7 @@ html:not(.js) .reach{display:none}
 .reach a:nth-child(4){transition-delay:.12s}
 .docked .reach a{opacity:1;transform:none}
 .reach.still a{animation:none!important;transition:none!important;transform:none!important}
+.hero-links.still a{animation:none!important}
 @supports (animation-timeline:scroll()) and (animation-range:1px 2px){
   @media (prefers-reduced-motion:no-preference){
     .reach a{transition:none;animation:1ms linear both;animation-name:dock-up,dock-side,dock-show;animation-timeline:scroll(root);animation-range:calc(var(--y,9e5px) - 104px * var(--m,1)) calc(var(--y,9e5px) + 64px * var(--m,1))}
@@ -140,7 +144,8 @@ html:not(.js) .reach{display:none}
 .hero-role br{display:none}
 /* the contacts: two profiles with icon and name, beside them phone and email as icons */
 .hero-links{grid-row:4;z-index:3;display:flex;align-items:center;gap:10px;margin:calc(var(--nf) * .27) 0 0}
-.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 19px 0 16px;border:1px solid #D9D9D9;border-radius:999px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:border-color .15s}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 19px 0 16px;border:1px solid #D9D9D9;border-radius:999px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:border-color .15s,transform .16s var(--ease)}
+.pill:active{transform:scale(.97)}
 .pill[data-copy]{width:48px;padding:0}
 .hero-links a{scroll-margin-top:200px}      /* reached with the keyboard: stops before it starts to leave */
 @media (hover:hover){.pill:hover{border-color:var(--ink)}}
@@ -165,28 +170,26 @@ html:not(.js) .reach{display:none}
   .hero-links.reveal{transform:none}      /* can start below the first screen: it only fades in, so the copy in the header always lies on it */
 }
 
-/* ---------- What I do: she looks at the role that is open ---------- */
+/* ---------- What I do ---------- */
 section{scroll-margin-top:68px}
 .sec{padding:128px 0 144px}
 .roles{position:relative;padding:112px 0 128px}
 .roles-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
-.tab{position:relative;border-top:1px solid var(--line)}
-.tab:last-child{border-bottom:1px solid var(--line)}
+.tab{--k:0}
+.tab:nth-child(2){--k:1}
+.tab:nth-child(3){--k:2}
+.tab:nth-child(4){--k:3}
+.tab:nth-child(5){--k:4}
+.tab + .tab{margin-top:56px}
 .tab-h{margin:0;font:inherit}
-.tab-head{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:0;border:0;background:none;font:inherit;color:var(--muted);text-align:left;cursor:pointer;transition:color .2s}
-.tab.open .tab-head{color:var(--ink)}
+.tab-head{display:flex;align-items:center;width:100%;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .tab-t{font-weight:600;font-size:1.5rem;line-height:1.2;letter-spacing:-.025em}
 .tab-s{display:none}
-.tab-x,.proj-x{position:relative;flex:none;width:14px;height:14px}
-.tab-x::before,.tab-x::after,.proj-x::before,.proj-x::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .25s var(--ease)}
-.tab-x::after,.proj-x::after{transform:rotate(90deg)}
-.tab.open .tab-x::after,.proj.open .proj-x::after{transform:rotate(0)}
-@media (hover:hover){.tab-head:hover{color:var(--ink)}}
-.tab-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s .4s}
-.tab.open .tab-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--ease),visibility 0s}
-.tab-inner{min-height:0;overflow:hidden}
-.tab-pad{padding:0 0 28px;opacity:0;transition:opacity .2s}
-.tab.open .tab-pad{opacity:1;transition:opacity .3s .08s}
+.tab-body{margin-top:16px}
+.proj-x{position:relative;flex:none;width:14px;height:14px}
+.proj-x::before,.proj-x::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .25s var(--ease)}
+.proj-x::after{transform:rotate(90deg)}
+.proj.open .proj-x::after{transform:rotate(0)}
 /* everything about a role in rows: title on the left, text on the right, one size for all.
    --tc = title column, --tg = gap, --rg = space between rows */
 .detail{--tc:32%;--tg:28px;--rg:20px;font-size:1rem;line-height:1.5}
@@ -202,38 +205,84 @@ section{scroll-margin-top:68px}
 .see a{border:0;text-decoration:none;font-weight:600;font-size:.9375rem;line-height:1.5;color:#1D4ED8}
 .see a::after{content:"→";display:inline-block;margin-left:8px;font-weight:400;transition:transform .2s var(--ease)}
 @media (hover:hover){.see a:hover::after{transform:translateX(5px)}}
+@media (hover:none){.see{row-gap:16px}.see a{padding:8px 0;margin:-8px 0}button{-webkit-user-select:none;user-select:none}}      /* with a finger */
 
-/* desktop: the section stays while the scroll glides through the four roles. No boxes, no lines.
-   Left: the four names large (the open one black).
-   Right: everything about the open role, then the tools and the project links. */
-/* 70vh of scroll per role; --a and --y (index.html) fade and glide the text between two roles */
-.roles.pinned{height:calc(100vh - 68px + var(--n) * 70vh);padding:0}
-.roles.pinned .roles-pin{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;align-items:center}
-.roles.pinned .roles-grid{--nr:min(2.875rem, 3.6vw, 8vh);grid-template-columns:37% 57%;grid-template-rows:repeat(5,auto) 1fr;justify-content:space-between;gap:0;justify-items:start}
-.roles.pinned :is(.roles-side,.tabs,.tab,.tab-body,.tab-inner,.tab-pad){display:contents}
-.roles.pinned h2{grid-area:1/1;margin-bottom:1.6vh;font-size:1.125rem;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--muted)}
-.roles.pinned :is(.lede,.tab-x){display:none}
-.roles.pinned .tab-head{min-height:0;padding:0;color:#C6C6C6;transition:color .45s var(--ease)}
-.roles.pinned .tab-body{transition:none}
-.roles.pinned .tab.open .detail{opacity:var(--a,1);transform:translateY(var(--y,0));will-change:opacity,transform}
-.roles.pinned .tab.open .tab-head,.roles.pinned .tab-head:hover{color:var(--ink)}
-.roles.pinned .tab-t{font-size:var(--nr);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+/* reached from the menu: a little further down, where the contacts have arrived in the header */
+@media (max-width:1023px){.roles{scroll-margin-top:-40px}.roles.flow{padding-top:calc(108px + 5vh)}}
+
+/* The scene, on every screen: the five names large (the open one black, the others grey), and everything about the open role.
+   No boxes, no lines. index.html chooses one of two ways:
+   .pinned = the section stays while the scroll glides through the roles, the texts change in place. Wherever the longest text fits.
+   .flow   = the names stay, the texts move with the scroll and only the open one is black. Phones and low windows. */
+.roles:is(.pinned,.flow) .roles-grid{--nr:min(2.875rem, 3.6vw, 8vh);grid-template-columns:37% 57%;justify-content:space-between;gap:0;justify-items:start}
+.roles:is(.pinned,.flow) :is(.roles-side,.tabs,.tab,.tab-body,.tab-inner,.tab-pad){display:contents}
+.roles:is(.pinned,.flow) h2{margin-bottom:1.6vh;font-size:1.125rem;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--muted)}
+.roles:is(.pinned,.flow) .lede{display:none}
+.roles:is(.pinned,.flow) .tab-head{color:#C6C6C6;transition:color .45s var(--ease)}
+.roles:is(.pinned,.flow) .tab.open .tab-head{color:var(--ink)}
+@media (hover:hover){.roles:is(.pinned,.flow) .tab-head:hover{color:var(--ink)}}
+.roles:is(.pinned,.flow) .tab-t{font-size:var(--nr);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+@media (max-width:1199px){.roles:is(.pinned,.flow) .detail{padding-right:8px}}      /* clear of the Feedback tab */
+
+/* 70 % of the screen of scroll per role; --a and --y (index.html) fade and glide the text between two roles */
+.roles.pinned{height:calc(100vh - 68px + var(--n) * 70vh);height:calc(100svh - 68px + var(--n) * 70svh);padding:0}
+.roles.pinned .roles-pin{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);display:flex;align-items:center}
+.roles.pinned .roles-grid{grid-template-rows:repeat(5,auto) 1fr}
+.roles.pinned h2{grid-area:1/1}
+.roles.pinned .tab-body{visibility:hidden}
+.roles.pinned .tab.open .tab-body{visibility:visible}
 .roles.pinned .detail{grid-area:1/2/7/3}
-@media (min-width:1024px){.roles:not(.pinned) .roles-side{position:sticky;top:100px}}
+.roles.pinned .tab.open .detail{will-change:opacity,transform}      /* its opacity and place come from the script */
+
+/* the names lie over all the rows of the texts and hold on under the header, all together */
+.roles.flow .roles-grid{--top:calc(68px + 5vh);--row:calc(var(--nr) * 1.15);--lab:calc(1.575rem + 1.6vh);grid-template-rows:repeat(5,auto)}
+.roles.flow :is(h2,.tab-h){grid-area:1/1/-1/2;align-self:start;position:sticky;z-index:2}
+.roles.flow h2{top:var(--top);margin-bottom:calc(5 * var(--row) + 1.6vh)}
+.roles.flow .tab-h{top:calc(var(--top) + var(--lab) + var(--k) * var(--row));margin:calc(var(--lab) + var(--k) * var(--row)) 0 calc((4 - var(--k)) * var(--row))}
+.roles.flow .detail{grid-column:2;padding-bottom:18vh;font-size:.9375rem;opacity:var(--faint,.18);transform:translateY(16px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.roles.flow .tab.past .detail{transform:none}
+.roles.flow .tab.open .detail{opacity:1;transform:none}
+.roles.flow .tab:last-child .detail{padding-bottom:0}
+@media (prefers-reduced-motion:reduce){.roles.flow .detail{opacity:1;transform:none}}
+
+/* phones: the same five names, large, the open one black, and each text under its own name. The names you have passed stay at the top,
+   the names to come wait at the bottom, so all five are always on the screen. Their margins keep them one under the other where the
+   section begins and ends; the texts take these margins back. Both ends of a text are soft where it goes under the names. */
+@media (max-width:559px), (max-width:699px) and (min-height:480px){
+  .roles{scroll-margin-top:-24px}
+  .roles.flow{padding:116px 0 72px}
+  .roles.flow .roles-grid{--nr:min(7.6vw, 4.6vh, 2rem);--row:calc(var(--nr) * 1.2);--faint:.3;display:block}
+  .roles.flow .roles-side h2{position:static;margin:0 0 12px;font-size:2.25rem;font-weight:600;line-height:1.05;letter-spacing:-.04em;color:var(--ink)}
+  .roles.flow .tabs{display:block}
+  .roles.flow .tab{--up:calc(10px + var(--k) * var(--row));--down:calc(10px + (4 - var(--k)) * var(--row))}
+  .roles.flow .tab-h{top:calc(68px + var(--up));bottom:var(--down);margin:var(--up) -24px var(--down);padding:0 24px;background:var(--bg);box-shadow:0 1px var(--bg),0 -1px var(--bg)}      /* the shadows close the gap of a pixel between two names */
+  .roles.flow .tab:first-child .tab-h{top:68px;margin-top:0;padding-top:10px}
+  .roles.flow .tab:last-child .tab-h{bottom:0;margin-bottom:0;padding-bottom:10px}
+  .roles.flow .tab-head{height:var(--row)}
+  .roles.flow .tab .detail{margin:calc(-1 * var(--down)) 0 calc(-1 * var(--up) - var(--row));padding:16px 8px 4px 0;transform:none}
+  .roles.flow .tab:is(.past,.open) .detail{opacity:1}
+  .roles.flow .tab:last-child .detail{margin:0;padding:6px 8px 0 0}
+  .roles.flow .detail::before,.roles.flow .tab:not(:last-child) .detail::after{content:"";display:block;position:sticky;z-index:1;margin-right:-8px;pointer-events:none}
+  .roles.flow .detail::before{top:calc(68px + var(--up) + var(--row));height:16px;margin-top:-16px;background:linear-gradient(var(--bg),rgba(255,255,255,0))}
+  .roles.flow .tab:not(:last-child) .detail::after{bottom:var(--down);height:40px;background:linear-gradient(rgba(255,255,255,0),var(--bg) 75%)}
+  .roles.flow .detail a{scroll-margin:calc(100px + 5 * var(--row)) 0 calc(40px + 5 * var(--row))}      /* reached with the keyboard: not behind the names */
+}
+@media (min-width:601px) and (max-width:699px) and (min-height:480px){.roles{scroll-margin-top:-40px}.roles.flow{padding-top:132px}}
 
 /* ---------- My path: a layer slides up over the roles, then stays: the scroll moves the line and swaps year + text ---------- */
+@property --at{syntax:"<length>";inherits:false;initial-value:0px}
 .path{position:relative;z-index:3}
 .path-pin{position:relative;padding:96px 0 40px;background:var(--bg);border-top:1px solid var(--line)}
 .path-head{margin-bottom:48px}
-.path.pinned{height:calc(100vh + var(--n) * 38vh)}
-.path.pinned .path-pin{position:sticky;top:0;height:100vh;padding:calc(68px + 6vh) 0 9vh;display:flex;flex-direction:column}
+.path.pinned{height:calc(100vh + var(--n) * 38vh);height:calc(100svh + var(--n) * 38svh)}
+.path.pinned .path-pin{position:sticky;top:0;height:100vh;height:100svh;padding:calc(68px + 6vh) 0 9vh;display:flex;flex-direction:column}
 .path.pinned .path-pin > .wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .path.pinned .path-head{margin-bottom:8vh}
 .path.pinned .pt-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) 72px minmax(0,7fr)}
 .pt-years,.pt-line{display:none}
 
 /* left: the year, rolling in place */
-.path.pinned .pt-years{display:block;align-self:start;translate:0 calc(var(--c,0px) - 50%);transition:translate .45s var(--ease);position:relative;height:clamp(140px,24vh,220px);overflow:hidden}
+.path.pinned .pt-years{display:block;align-self:start;translate:0 calc(var(--at,0px) - 50%);transition:translate .45s var(--ease);position:relative;height:clamp(140px,24vh,220px);overflow:hidden}
 .pt-y{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;transform:translateY(30%);transition:opacity .25s,transform .45s var(--ease)}
 .pt-y.past{transform:translateY(-30%)}
 .pt-y.on{opacity:1;transform:none}
@@ -243,8 +292,8 @@ section{scroll-margin-top:68px}
 
 /* centre: the line, its fill descends with the scroll */
 .path.pinned .pt-line{display:block;position:relative;justify-self:start;width:1px;background:var(--line)}
-.pt-fill{position:absolute;left:-.5px;top:0;width:2px;height:calc(var(--fill,0) * 100%);background:var(--ink);transition:height .3s var(--ease)}
-.pt-dot{position:absolute;left:50%;top:calc(var(--i) / (var(--n) - 1) * 100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;padding:0;border-radius:50%;border:1.5px solid #B5B5B5;background:var(--bg);cursor:pointer;transition:top .45s var(--ease),border-color .2s,background .2s}
+.pt-fill{position:absolute;left:-.5px;top:0;width:2px;height:100%;background:var(--ink);transform:scaleY(0);transform-origin:50% 0;transition:transform .3s var(--ease)}
+.pt-dot{position:absolute;left:50%;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;padding:0;border-radius:50%;border:1.5px solid #B5B5B5;background:var(--bg);cursor:pointer;transition:translate .45s var(--ease),border-color .2s,background .2s}
 .pt-dot::before{content:"";position:absolute;inset:-8px -14px}
 .pt-dot.lit{border-color:var(--ink);background:var(--ink)}
 /* the trail: year and title of each step already passed, in grey, at its point */
@@ -258,7 +307,7 @@ section{scroll-margin-top:68px}
 
 /* right: the description, swapping in place */
 .pt-list{list-style:none;margin:0;padding:0;display:grid}
-.path.pinned .pe{grid-area:1/1;align-self:start;translate:0 calc(var(--c,0px) - 50%);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .15s,transform .4s var(--ease),visibility 0s .4s}
+.path.pinned .pe{grid-area:1/1;align-self:start;translate:0 calc(var(--at,0px) - 50%);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .15s,transform .4s var(--ease),visibility 0s .4s}
 .path.pinned .pe.past{transform:translateY(-16px)}
 .path.pinned .pe.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .45s var(--ease) .06s,visibility 0s}
 .pe-when{display:none}
@@ -269,23 +318,23 @@ section{scroll-margin-top:68px}
 .pe-d{margin:0;max-width:44ch;font-size:1.1875rem;line-height:1.5;color:var(--ink-2)}
 .pe h3 + .pe-d{margin-top:14px}
 
-/* not pinned (phones, short screens, reduced motion): a plain list */
-/* the Master's steps: a small diploma that unrolls, gets signed, then stamped */
+/* the steps with a diploma: it unrolls, gets signed, then stamped, each time its step opens (in the plain list once, when it comes into view) */
 .dip{position:absolute;right:0;top:50%;width:160px;height:118px;margin-top:-59px;overflow:visible}
 .dip text{font:600 11px var(--sans);letter-spacing:.18em;text-anchor:middle;fill:var(--ink)}
 .dip-l,.dip-sign{fill:none;stroke:#BDBDBD;stroke-width:2;stroke-linecap:round;stroke-dasharray:1}
 .dip-sign{stroke:var(--ink);stroke-width:1.5}
 .dip-seal{transform-origin:124px 80px}
 .path.pinned .has-dip{padding-right:192px}
-.pe.on .dip-paper,.pe.seen .dip-paper{animation:dip-open .5s var(--ease) .1s backwards}
-.pe.on .dip-word,.pe.seen .dip-word{animation:dip-in .25s ease-out .35s backwards}
-.pe.on .dip-l,.pe.seen .dip-l{animation:dip-draw .3s ease-out .42s backwards}
-.pe.on .dip-sign,.pe.seen .dip-sign{animation:dip-draw .45s ease-in-out .5s backwards}
-.pe.on .dip-seal,.pe.seen .dip-seal{animation:dip-stamp .28s cubic-bezier(.3,0,.4,1) .85s backwards}
+:is(.path.pinned .pe.on,.path:not(.pinned) .pe.seen) .dip-paper{animation:dip-open .5s var(--ease) .3s backwards}
+:is(.path.pinned .pe.on,.path:not(.pinned) .pe.seen) .dip-word{animation:dip-in .25s ease-out .55s backwards}
+:is(.path.pinned .pe.on,.path:not(.pinned) .pe.seen) .dip-l{animation:dip-draw .3s ease-out .62s backwards}
+:is(.path.pinned .pe.on,.path:not(.pinned) .pe.seen) .dip-sign{animation:dip-draw .45s ease-in-out .7s backwards}
+:is(.path.pinned .pe.on,.path:not(.pinned) .pe.seen) .dip-seal{animation:dip-stamp .28s cubic-bezier(.3,0,.4,1) 1.05s backwards}
 @keyframes dip-open{from{clip-path:inset(-2px 50%)}to{clip-path:inset(-2px)}}
 @keyframes dip-in{from{opacity:0}}
 @keyframes dip-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
 @keyframes dip-stamp{from{opacity:0;transform:scale(1.7) rotate(-14deg)}60%{opacity:1;transform:scale(.94)}to{transform:none}}
+/* not pinned (reduced motion, no scripts): a plain list */
 .path:not(.pinned) .pe{padding:28px 0;border-top:1px solid var(--line)}
 .path:not(.pinned) .has-dip{position:relative}
 .path:not(.pinned) .dip{top:18px;margin:0;width:84px;height:62px}
@@ -293,6 +342,63 @@ section{scroll-margin-top:68px}
 .path:not(.pinned) .pe-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
 .pe-when b{font-size:2.25rem;font-weight:600;line-height:1;letter-spacing:-.04em}
 .pe-when > span:not(.tbc){font-size:.9375rem;color:var(--muted)}
+
+/* narrower screens: the same scene in less room */
+@media (max-width:1199px){
+  .path.pinned .pt-stage{grid-template-columns:minmax(0,4fr) 72px minmax(0,8fr)}
+  .path.pinned .has-dip{padding-right:148px}
+  .path.pinned .dip{right:16px;width:112px;height:83px;margin-top:-41px}
+  .pt-past em{max-width:calc((100vw - 120px) * .66);overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-height:639px){
+  .path.pinned .path-pin{padding:calc(68px + 4vh) 0 5vh}
+  .path.pinned .path-head{margin-bottom:4vh;font-size:2.25rem}
+}
+/* a phone on its side: the title is a small word above the year */
+@media (max-height:479px) and (min-width:560px){
+  .path.pinned .pe h3{font-size:1.25rem}
+  .path.pinned .pe-org{margin-bottom:8px;font-size:.9375rem;line-height:1.4}
+  .path.pinned .pe-d{font-size:.9375rem}
+  .path.pinned .path-head{position:absolute;margin:0;font-size:1.125rem;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--muted)}
+}
+/* phones: the line on the left, the year above its text. The year rolls, the passed steps stack up in grey, as on a large screen */
+@media (max-width:559px), (max-width:699px) and (min-height:480px){
+  .path.pinned .path-pin{padding:92px 0 24px}
+  .path.pinned .path-head{margin-bottom:24px;font-size:2.25rem}
+  .path.pinned .pt-stage{--year:90px;--bare:14px;grid-template-columns:34px minmax(0,1fr)}
+  .path.pinned .pt-line{grid-area:1/1;margin-left:5px}
+  .path.pinned :is(.pt-years,.pt-list){grid-area:1/2}
+  .path.pinned .pt-years{height:var(--year);translate:0 var(--at,0px)}
+  .path.pinned .pt-y{justify-content:flex-start}
+  .path.pinned .pt-y b{font-size:3.5rem}
+  .path.pinned .pt-y > span:not(.tbc){margin-top:6px;font-size:.9375rem;line-height:1.4}
+  .path.pinned .pe{translate:0 calc(var(--at,0px) + var(--year))}
+  .path.pinned .has-dip{padding-right:0}
+  .path.pinned .dip{top:calc(4px - var(--year));right:12px;width:92px;height:68px;margin:0}
+  .path.pinned .pe:last-child{margin-top:calc(-1 * var(--bare))}      /* its year has no dates under it */
+  .path.pinned .pe:last-child .dip{top:calc(4px - var(--year) + var(--bare))}
+  .path.pinned .pe h3{font-size:1.375rem}
+  .path.pinned .pe-org{margin-bottom:10px;font-size:.9375rem;line-height:1.45}
+  .path.pinned .pe-d{font-size:1rem}
+  .pt-past{font-size:.875rem}
+  .pt-past i{right:auto;left:28px}
+  .pt-past em{left:74px;max-width:calc(100vw - 130px);overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:559px) and (max-height:600px), (max-width:699px) and (min-height:480px) and (max-height:600px){
+  .path.pinned .path-pin{padding:84px 0 16px}
+  .path.pinned .path-head{margin-bottom:16px;font-size:1.75rem}
+  .path.pinned .pt-stage{--year:78px}
+  .path.pinned .pt-y b{font-size:3rem}
+  .path.pinned .dip{width:80px;height:59px}
+  .path.pinned .pe h3{font-size:1.25rem}
+  .path.pinned .pe-d{font-size:.9375rem}
+}
+@media (max-width:559px) and (max-height:500px){
+  .path.pinned .path-pin{padding:80px 0 12px}
+  .path.pinned .path-head{margin-bottom:10px;font-size:1.125rem;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--muted)}
+}
+/* very little room: the passed steps are only points */
+.pt-stage.tight .pt-past{display:none}
 
 /* ---------- Projects: each project is a folder of white frosted glass ----------
    The papers show through its front, blurred. --frost is a small picture of the folder's own papers, already blurred
@@ -346,6 +452,12 @@ section{scroll-margin-top:68px}
   .proj:not(.open) .folder:hover .fd-s{transform:translateY(-7px) rotate(calc(var(--r) * 1.3))}
   .proj:not(.open) .folder:hover .fd-face::before{transform:translateY(-7px)}
 }
+/* no mouse: the row in the middle of the screen opens a little by itself (index.html), and so does a folder under the finger */
+@media (prefers-reduced-motion:no-preference){
+  .proj:not(.open):is(.near,:active) .fd-front{transform:rotateX(-16deg)}
+  .proj:not(.open):is(.near,:active) .fd-s{transform:translateY(-7px) rotate(calc(var(--r) * 1.3))}
+  .proj:not(.open):is(.near,:active) .fd-face::before{transform:translateY(-7px)}
+}
 .proj.open .fd-front{transform:rotateX(-27deg)}
 .proj.open .proj-x{transform:translateY(8px)}
 .proj.open .fd-s{transform:translateY(-20px) rotate(calc(var(--r) * 1.5))}
@@ -394,21 +506,47 @@ img.logo{border-radius:6px}
 @media (hover:hover){.fb-open:hover{background:#F1F1F1}}
 .fb-open svg{width:20px;height:20px;flex:none;fill:#F5A400}
 .fb-open b[hidden]{display:none}
-.fb-panel{position:fixed;right:52px;top:calc(50% + 34px);translate:0 -50%;z-index:60;width:420px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;padding:24px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 56px rgba(0,0,0,.2);transform-origin:100% 50%;animation:fb-in .24s var(--ease)}
-.fb-open[hidden],.fb-panel[hidden],.fb-panel [hidden]{display:none}
-.fb-panel:focus{outline:none}
-@keyframes fb-in{from{opacity:0;transform:translateX(10px) scale(.97)}}
-@media (prefers-reduced-motion:reduce){.fb-panel{animation:none}}
-.fb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+/* The window: a modal in the middle of the screen. The page behind it is dimmed and does not move; where its scrollbar was, the same
+   dimmed colour. Title, close button and the main button stay, everything else moves between them, with a thin line as scrollbar */
+html{--dim:rgba(17,17,17,.42);transition:background-color .22s}
+html.modal{overflow:hidden;scrollbar-gutter:stable;background-color:var(--dim)}
+.fb-panel{--in:32px;display:none;position:fixed;inset:0;z-index:80;flex-direction:column;width:min(576px, 100% - 32px);height:fit-content;max-width:none;max-height:min(800px, 100dvh - 40px);margin:auto;padding:0;border:0;border-radius:24px;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.28);container-type:inline-size;opacity:0;translate:0 16px;transition:opacity .16s,translate .16s,display .16s allow-discrete,overlay .16s allow-discrete}
+.fb-panel[open]{display:flex;opacity:1;translate:0 0;transition-duration:.22s,.36s,.22s,.22s;transition-timing-function:ease,var(--ease)}
+.fb-panel:not([open]){pointer-events:none}
+.fb-panel::backdrop{background:var(--dim,rgba(17,17,17,.42));opacity:0;transition:opacity .16s,display .16s allow-discrete,overlay .16s allow-discrete}
+.fb-panel[open]::backdrop{opacity:1;transition-duration:.22s}
+@starting-style{.fb-panel[open]{opacity:0;translate:0 16px}.fb-panel[open]::backdrop{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fb-panel,.fb-panel[open]{translate:none}}
+.fb-open[hidden],.fb-panel [hidden]{display:none}
+.fb-head{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:space-between;padding:24px var(--in) 10px}
 .fb-head h2{font-size:1.5rem;letter-spacing:-.03em}
-.fb-x{width:44px;height:44px;margin:-10px -12px -10px 0;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer}
+.fb-x{width:44px;height:44px;margin:-8px -11px -8px 0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:background .15s}
+@media (hover:hover){.fb-x:hover{background:#F1F1F1}}
+.fb-x:active{background:#F1F1F1}
 .fb-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.fb-body{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:10px calc(var(--in) - 14px) 0 var(--in);scroll-padding:20px 0 104px}
+.fb-body:focus{outline:none}
+.fb-body > div{max-width:calc(100cqw - 2 * var(--in))}      /* the same width with and without the scrollbar (14px) */
+/* what moves under the title and under the main button fades out there. A fine line says that there is more (index.html sets .up and .more) */
+.fb-head::after,.fb-foot::before{content:"";position:absolute;height:20px;pointer-events:none;opacity:0;transition:opacity .2s}
+.fb-head::after{top:100%;left:var(--in);right:var(--in);background:linear-gradient(var(--bg),rgba(255,255,255,0));box-shadow:0 -1px var(--line)}
+.fb-foot::before{bottom:100%;left:6px;right:6px;background:linear-gradient(rgba(255,255,255,0),var(--bg));box-shadow:0 1px var(--line)}
+.fb-panel.up .fb-head::after,.fb-panel.more .fb-foot::before{opacity:1}
+.fb-foot{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;gap:8px 18px;margin:0 -6px;padding:14px 6px 24px;background:var(--bg);box-shadow:0 1px var(--bg)}      /* the shadow closes the gap of a pixel at the lower edge */
+/* the scrollbar: a line of 4px, 6px under the pointer. Firefox has its own thin one */
+.fb-body,.fld textarea{scrollbar-color:auto}
+:is(.fb-body,.fld textarea)::-webkit-scrollbar{width:14px}
+:is(.fb-body,.fld textarea)::-webkit-scrollbar-thumb{border:5px solid transparent;border-radius:99px;background:#BDBDBD content-box}
+:is(.fb-body,.fld textarea)::-webkit-scrollbar-thumb:is(:hover,:active){border-width:4px;background-color:#8C8C8C}
+.fb-body::-webkit-scrollbar-track{margin:12px 0 24px}
+.fld textarea::-webkit-scrollbar-track{margin:4px 0}
+@supports not selector(::-webkit-scrollbar){.fb-body,.fld textarea{scrollbar-width:thin;scrollbar-color:#BDBDBD transparent}}
 .fb-back{margin:-4px 0 16px;padding:4px 0;border:0;background:none;color:#1D4ED8;font:600 1rem/1.4 var(--sans);cursor:pointer}
-.fb-empty{margin:0 0 20px;color:var(--ink-2)}
-.fb-sum{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.fb-empty{margin:-6px 0 18px;color:var(--ink-2);text-wrap:balance}
+.fb-sum{display:flex;align-items:center;gap:14px;margin-bottom:28px}
 .fb-sum b{font-weight:600;font-size:2.25rem;line-height:1;letter-spacing:-.03em}
 .fb-n{color:var(--muted)}
-.fb-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:28px}
+.fb-list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:28px}
 .fb-list p{margin:8px 0 10px;overflow-wrap:anywhere;white-space:pre-line}
 .fb-by b{display:block;font-weight:600;overflow-wrap:anywhere}
 .fb-by > span{color:var(--muted)}
@@ -416,7 +554,7 @@ img.logo{border-radius:6px}
 .stars > span{position:absolute;inset:0;display:flex;overflow:hidden}
 .stars .on{color:#F5A400}
 .stars svg{width:20px;height:20px;flex:none;fill:currentColor}
-.fb-form{display:grid;gap:20px}
+.fb-form{display:grid;gap:18px}
 .fb-form fieldset{border:0;margin:0;padding:0;min-width:0}
 .fb-form legend,.fld > span{display:block;padding:0;margin-bottom:8px;font-weight:600}
 .stars-in{display:flex;align-items:center}
@@ -429,19 +567,28 @@ img.logo{border-radius:6px}
 .stars-in label:has(:focus-visible),.chips label:has(:focus-visible) > span{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
 .stars-word{margin-left:10px;color:var(--ink-2)}
 .fld input,.fld textarea{display:block;width:100%;padding:12px 14px;border:1px solid #8C8C8C;border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-.fld textarea{resize:vertical;min-height:84px}
-.fb-two{display:grid;gap:20px}
+.fld textarea{resize:vertical;height:6rem;min-height:6rem;max-height:15rem}
+@supports (field-sizing:content){.fld textarea{resize:none;height:auto;field-sizing:content}}      /* it grows with the text */
+.fb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;cursor:pointer}
 .chips label > span{display:block;padding:9px 16px;border-radius:999px;background:#F1F1F1;transition:background .15s,color .15s}
 .chips label > span > span{display:inline}
 .chips input:checked + span{background:var(--ink);color:var(--bg)}
-.fb-form .btn{justify-self:start}
-.fb-panel .btn{cursor:pointer}
+.fb-panel .btn{flex:none;cursor:pointer}
 .fb-form .btn:disabled{opacity:.5;cursor:default}
-.fb-status{margin:0;font-weight:600}
+.fb-status{margin:0;font-weight:600;line-height:1.35;text-wrap:balance}
 .fb-status:empty{display:none}
-.fb-rule{margin:0;color:var(--muted);font-size:.875rem;line-height:1.5}
+.fb-rule{margin:0 0 -8px;color:var(--muted);font-size:.875rem;line-height:1.5}
+@media (max-width:559px){
+  .fb-panel{--in:22px}
+  .fb-two{grid-template-columns:minmax(0,1fr)}
+  .fb-foot{flex-direction:column-reverse;align-items:stretch;padding-bottom:22px}
+  .fb-foot .btn{justify-content:center}
+  .fb-body{scroll-padding-bottom:136px}
+}
+/* low windows: all of the height is for the form, the main button comes at its end */
+@media (max-height:479px){.fb-panel{max-height:calc(100dvh - 24px)}.fb-foot{position:relative}.fb-foot::before{display:none}.fb-body{scroll-padding-bottom:20px}}
 
 /* ---------- Footer: people walk by, and two of them meet. js/crossing.js draws them on the canvas ----------
    Only black, white and pink here. The people are the last thing on the page: its bottom edge is the ground
@@ -487,10 +634,11 @@ img.logo{border-radius:6px}
   .fb-open{gap:6px;padding:12px 4px;border-radius:10px 0 0 10px;font-size:.8125rem}
   .fb-open::before{content:"";position:absolute;inset:-6px 0 -6px -8px}
   .fb-open svg{width:16px;height:16px}
-  .fb-panel{right:36px}
 }
 @media (max-width:1023px){
   .roles-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .duties li{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  .roles .detail{--rg:16px;font-size:.9375rem}
   .proj-in{grid-template-columns:minmax(0,1fr);gap:32px}
   .tools.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -561,8 +709,5 @@ img.logo{border-radius:6px}
   .sec,.roles{padding:88px 0}
   .path-pin{padding-top:88px}
   .crossing{height:128px}
-  .fb-open[aria-expanded=true]{visibility:hidden}
-  .fb-panel{inset:auto 8px 8px;translate:none;width:auto;max-height:calc(100dvh - 84px);transform-origin:50% 100%}
   .tools,.tools.wide{grid-template-columns:minmax(0,1fr);gap:18px}
-  .duties li{grid-template-columns:minmax(0,1fr);row-gap:2px}
 }

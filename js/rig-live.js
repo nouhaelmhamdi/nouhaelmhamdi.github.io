@@ -513,6 +513,8 @@
     return dx * dx + dy * dy < 1;
   }
   window.addEventListener('pointerdown', function (e) { ptr = { x: e.clientX, y: e.clientY }; lastMove = performance.now(); }, { passive: true });
+  // while a finger scrolls the page, the pointer events stop but the touch events go on: she keeps looking at the finger
+  window.addEventListener('touchmove', function (e) { var t = e.touches[0]; ptr = { x: t.clientX, y: t.clientY }; lastMove = performance.now(); mouse = false; }, { passive: true });
   // where the cursor counts: around her. From her face to each screen edge is 1; past ~0.7 of the way (a rounded
   // square, so the corners too) it is too far: she works. Up-right and down-right of her do not count either (her
   // request: turning right while looking up or down stretched her face): from ~20 to ~78 degrees off the right,

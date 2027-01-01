@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231d">
+<link rel="stylesheet" href="styles.css?v=20261231e">
 <noscript><style>.projects,.proj,.proj-body{display:block}.fold{max-width:240px}</style></noscript>
 <script>
   // Language before first paint: ?lang= > saved choice > English
@@ -95,7 +95,7 @@
 
 </section>
 
-<!-- ================= ROLES (on desktop the section stays while the scroll glides through the five roles) ================= -->
+<!-- ================= ROLES (the scroll glides through the five roles) ================= -->
 <section class="roles" id="roles" style="--n:5" aria-labelledby="roles-title">
   <div class="roles-pin" id="rolesPin">
     <div class="wrap roles-grid">
@@ -110,7 +110,6 @@
           <h3 class="tab-h"><button class="tab-head" type="button" id="role-0-h" aria-expanded="true" aria-controls="role-0">
             <span class="tab-t"><span lang="en">AI Engineer</span><span lang="fr">Ingénieure IA</span></span>
             <span class="tab-s"><span lang="en">LLM features · document AI · anomaly detection</span><span lang="fr">LLM · IA documentaire · détection d'anomalies</span></span>
-            <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-0" role="region" aria-labelledby="role-0-h"><div class="tab-inner"><div class="tab-pad">
             <div class="detail">
@@ -134,7 +133,6 @@
           <h3 class="tab-h"><button class="tab-head" type="button" id="role-1-h" aria-expanded="false" aria-controls="role-1">
             <span class="tab-t"><span lang="en">Software Engineer</span><span lang="fr">Ingénieure logiciel</span></span>
             <span class="tab-s"><span lang="en">Back-end · front-end · connectors</span><span lang="fr">Back-end · front-end · connecteurs</span></span>
-            <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-1" role="region" aria-labelledby="role-1-h"><div class="tab-inner"><div class="tab-pad">
             <div class="detail">
@@ -156,7 +154,6 @@
           <h3 class="tab-h"><button class="tab-head" type="button" id="role-2-h" aria-expanded="false" aria-controls="role-2">
             <span class="tab-t">Product Manager</span>
             <span class="tab-s"><span lang="en">Scoping to release · team of 4</span><span lang="fr">Du cadrage à la production · équipe de 4</span></span>
-            <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-2" role="region" aria-labelledby="role-2-h"><div class="tab-inner"><div class="tab-pad">
             <div class="detail">
@@ -178,7 +175,6 @@
           <h3 class="tab-h"><button class="tab-head" type="button" id="role-3-h" aria-expanded="false" aria-controls="role-3">
             <span class="tab-t">Business Analyst</span>
             <span class="tab-s"><span lang="en">Finance needs into rules and specs</span><span lang="fr">Besoins finance en règles et spécifications</span></span>
-            <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-3" role="region" aria-labelledby="role-3-h"><div class="tab-inner"><div class="tab-pad">
             <div class="detail">
@@ -201,7 +197,6 @@
           <h3 class="tab-h"><button class="tab-head" type="button" id="role-4-h" aria-expanded="false" aria-controls="role-4">
             <span class="tab-t"><span lang="en">Quality &amp; Production</span><span lang="fr">Qualité &amp; Production</span></span>
             <span class="tab-s"><span lang="en">Tests · releases · incidents</span><span lang="fr">Tests · mises en production · incidents</span></span>
-            <span class="tab-x" aria-hidden="true"></span>
           </button></h3>
           <div class="tab-body" id="role-4" role="region" aria-labelledby="role-4-h"><div class="tab-inner"><div class="tab-pad">
             <div class="detail">
@@ -609,19 +604,20 @@
 </footer>
 
 <!-- ================= UI script ================= -->
-<!-- ================= FEEDBACK: a tab on the side of the screen, opens the rating, the messages and the form ================= -->
-<button class="fb-open" id="fbOpen" type="button" aria-expanded="false" aria-controls="fbPanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg><b id="fbAvg" hidden></b><span lang="en">Feedback</span><span lang="fr">Avis</span></button>
-<div class="fb-panel" id="fbPanel" role="dialog" aria-labelledby="feedback-title" tabindex="-1" hidden>
+<!-- ================= FEEDBACK: a tab on the side of the screen, opens a modal with the rating, the messages and the form ================= -->
+<button class="fb-open" id="fbOpen" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg><b id="fbAvg" hidden></b><span lang="en">Feedback</span><span lang="fr">Avis</span></button>
+<dialog class="fb-panel" id="fbPanel" aria-labelledby="feedback-title">
   <div class="fb-head"><h2 id="feedback-title"><span lang="en">Feedback</span><span lang="fr">Avis</span></h2>
     <button class="fb-x" id="fbClose" type="button"><span class="sr"><span lang="en">Close</span><span lang="fr">Fermer</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="fb-body" tabindex="-1">
   <div id="fbRead" hidden>
     <div class="fb-sum" id="fbSum"></div>
-    <button class="btn btn-primary" id="fbWrite" type="button"><span lang="en">Write feedback</span><span lang="fr">Écrire un avis</span></button>
     <ul class="fb-list" id="fbList"></ul>
+    <div class="fb-foot"><button class="btn btn-primary" id="fbWrite" type="button"><span lang="en">Write feedback</span><span lang="fr">Écrire un avis</span></button></div>
   </div>
   <div id="fbNew">
     <button class="fb-back" id="fbBack" type="button" hidden><span lang="en">← All messages</span><span lang="fr">← Tous les avis</span></button>
-    <p class="fb-empty" id="fbEmpty"><span lang="en">No messages yet. Yours can be the first.</span><span lang="fr">Pas encore d'avis. Le vôtre peut être le premier.</span></p>
+    <p class="fb-empty" id="fbEmpty"><span lang="en">No messages yet. Yours&nbsp;can&nbsp;be&nbsp;the&nbsp;first.</span><span lang="fr">Pas encore d'avis. Le&nbsp;vôtre&nbsp;peut&nbsp;être&nbsp;le&nbsp;premier.</span></p>
     <form class="fb-form" id="fbForm" novalidate>
       <fieldset><legend><span lang="en">Your rating</span><span lang="fr">Votre note</span></legend>
         <div class="stars-in"><label><input type="radio" name="stars" value="1" required><span class="sr">1 / 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg></label><label><input type="radio" name="stars" value="2" required><span class="sr">2 / 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg></label><label><input type="radio" name="stars" value="3" required><span class="sr">3 / 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg></label><label><input type="radio" name="stars" value="4" required><span class="sr">4 / 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg></label><label><input type="radio" name="stars" value="5" required><span class="sr">5 / 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.500.95-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.95z"/></svg></label><output class="stars-word" id="fbWord"></output></div></fieldset>
@@ -632,12 +628,12 @@
         <label class="fld"><span><span lang="en">Your name (optional)</span><span lang="fr">Votre nom (facultatif)</span></span><input name="name" autocomplete="name" maxlength="80"></label>
         <label class="fld"><span><span lang="en">Your email (never shown)</span><span lang="fr">Votre e-mail (jamais affiché)</span></span><input name="email" type="email" autocomplete="email" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" required></label>
       </div>
-      <button class="btn btn-primary" type="submit"><span lang="en">Send my feedback</span><span lang="fr">Envoyer mon avis</span></button>
-      <p class="fb-status" id="fbStatus" role="status"></p>
       <p class="fb-rule"><span lang="en">Your message appears after 24 hours. Without a name, only your role is shown. I only remove spam, insults and private information.</span><span lang="fr">Votre avis apparaît après 24 heures. Sans nom, seul votre rôle est affiché. Je retire seulement le spam, les insultes et les informations privées.</span></p>
+      <div class="fb-foot"><button class="btn btn-primary" type="submit"><span lang="en">Send my feedback</span><span lang="fr">Envoyer mon avis</span></button><p class="fb-status" id="fbStatus" role="status"></p></div>
     </form>
   </div>
-</div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -656,7 +652,7 @@
   var langBox = document.getElementById('lang'), langNow = langBox.querySelector('.lang-now');
   function flags(on){ langBox.classList.toggle('open', on); langNow.setAttribute('aria-expanded', String(on)); }
   langNow.addEventListener('click', function(){ flags(!langBox.classList.contains('open')); });
-  langBox.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.setLang); flags(false); layoutDock(); langNow.focus({preventScroll:true}); }); });
+  langBox.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.setLang); flags(false); layoutDock(); layoutScenes(); langNow.focus({preventScroll:true}); }); });
   langBox.addEventListener('focusout', function(e){ if(e.relatedTarget && !langBox.contains(e.relatedTarget)) flags(false); });
   document.addEventListener('click', function(e){ if(!langBox.contains(e.target)) flags(false); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && langBox.classList.contains('open')){ flags(false); langNow.focus({preventScroll:true}); } });
@@ -688,9 +684,9 @@
   function layoutDock(){
     var here = [].slice.call(reach.children), there = [].slice.call(dock.children), shift = new DOMMatrix(getComputedStyle(reach).transform).m42;
     var icon = function(a){ return a.firstElementChild.getBoundingClientRect(); };
-    dock.classList.add('still');                 // measured without the movement
+    // measured without the movement. It starts anew after that: with only new numbers Chrome sometimes let the contacts of the hero fade too early
+    [dock, reach].forEach(function(e){ e.classList.add('still'); });
     var from = here.map(icon), to = there.map(icon), far = 0;
-    dock.classList.remove('still');
     dockAt = 1e6;
     there.forEach(function(a, i){
       if(!to[i].width){ here[i].style.removeProperty('--y'); return; }      // no room for it on very small phones
@@ -699,7 +695,7 @@
       far = Math.max(far, Math.abs(x)); dockAt = Math.min(dockAt, y);
     });
     var m = Math.max(1, Math.min(window.innerWidth > 600 ? 1.8 : 1.5, far / window.innerWidth * 3.6, window.innerHeight * .0037)).toFixed(3);      // a longer way gets more scrolling
-    dock.style.setProperty('--m', m); reach.style.setProperty('--m', m);
+    [dock, reach].forEach(function(e){ e.style.setProperty('--m', m); e.classList.remove('still'); });
     showDock();
   }
   function showDock(){
@@ -723,84 +719,93 @@
   }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ rv.observe(el); });
 
-  // ---- Roles: on desktop the scroll glides through the five roles; a click on a name glides to it
-  var roles = document.getElementById('roles');
+  // ---- "What I do" and "My path": one scroll scene each, the same on every screen.
+  // "What I do" is pinned (the section stays, the texts change in place) wherever its longest text fits on the screen. Where it does
+  // not (phones, low windows) the names stay and the texts move with the scroll: "flow". On phones each text is under its own name.
+  // A tap on a name glides to it.
+  // "My path" is always pinned. With reduced motion nothing is pinned.
+  var roles = document.getElementById('roles'), rolesPin = document.getElementById('rolesPin');
   var tabs = [].slice.call(roles.querySelectorAll('.tab'));
+  var names = tabs.map(function(t){ return t.querySelector('.tab-h'); }), texts = tabs.map(function(t){ return t.querySelector('.detail'); });
   var pinned = false, active = -1;
-  var pinMQ = window.matchMedia('(min-width: 1200px) and (min-height: 640px)');
+  var phone = window.matchMedia('(max-width: 559px), (max-width: 699px) and (min-height: 480px)');
+  // the height of the screen while the bars of a phone's browser show: it stays the same when they slide away
+  var low = document.createElement('i'), screenH = 0; low.className = 'screen'; document.body.appendChild(low);
 
-  function openTab(t, on){
-    t.classList.toggle('open', on);
-    t.querySelector('.tab-head').setAttribute('aria-expanded', String(on));
-  }
   function setActive(i){
     if(i === active) return;
     active = i;
-    tabs.forEach(function(t, k){ openTab(t, k === i); });
-    if(window.nouhaGuide) window.nouhaGuide.lookAt(i);
-  }
-  function layoutRoles(){
-    var want = pinMQ.matches && !reduce.matches;
-    if(want === pinned && roles.dataset.mode) return;
-    pinned = want; roles.dataset.mode = want ? 'pinned' : 'static';
-    roles.classList.toggle('pinned', pinned);
-    path.classList.toggle('pinned', pinned);
-    active = -1; pActive = -1;
-    if(!pinned) resetPath();
-    if(!pinned){
-      // phones / reduced motion: a plain accordion, first role open
-      tabs.forEach(function(t, k){ openTab(t, k === 0); });
-    } else setActive(0);
-  }
-  function toggleStatic(t){
-    var willOpen = !t.classList.contains('open');
-    tabs.forEach(function(x){ openTab(x, false); });
-    openTab(t, willOpen);
-    if(willOpen && window.nouhaGuide) window.nouhaGuide.lookAt(tabs.indexOf(t));
-    // a role above may have closed: keep the tapped header on screen
-    setTimeout(function(){
-      var top = t.getBoundingClientRect().top;
-      if(top < 76) window.scrollBy({ top: top - 84 });
-    }, reduce.matches ? 0 : 580);
-  }
-  tabs.forEach(function(t, k){
-    t.querySelector('.tab-head').addEventListener('click', function(){
-      if(pinned) goToRole(k); else toggleStatic(t);
+    texts.forEach(function(d){ d.style.opacity = d.style.transform = ''; });
+    tabs.forEach(function(t, k){
+      var b = t.querySelector('.tab-head');
+      t.classList.toggle('open', k === i); t.classList.toggle('past', k < i);
+      b.setAttribute('aria-expanded', String(!pinned || k === i));      // in the flow every text is there
+      if(k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
-  });
+  }
 
-  // The scroll only decides which role is wanted. The change itself has its own timing, whatever the scroll speed:
+  // pinned: the scroll only decides which role is wanted. The change itself has its own timing, whatever the scroll speed:
   // the text fades out, the role changes while nothing is visible, the next text fades in. It always finishes.
   var OUT = 180, IN = 420, want = 0, shown = 1, rWay = 1, rRaf = 0, rLast = 0;
-  function rolesRun(){ return roles.offsetHeight - document.getElementById('rolesPin').offsetHeight; }
-  function goToRole(k){
-    var top = roles.getBoundingClientRect().top + window.scrollY - 68;
-    window.scrollTo({ top: top + (k + 0.5) / tabs.length * rolesRun() });
-  }
+  function rolesRun(){ return roles.offsetHeight - rolesPin.offsetHeight; }
   function glideRoles(now){
     var dt = Math.min(34, Math.max(0, now - rLast)), out = active !== want; rLast = now;
+    if(!pinned){ rRaf = 0; return; }
     if(out) rWay = want > active ? 1 : -1;
     shown = clamp(shown + (out ? -dt / OUT : dt / IN));
     if(out && !shown){ setActive(want); out = false; }
-    var a = shown * shown * (3 - 2 * shown);
-    roles.style.setProperty('--a', a.toFixed(3));
-    roles.style.setProperty('--y', ((out ? -1 : 1) * rWay * (1 - a) * 20).toFixed(1) + 'px');
+    var a = shown * shown * (3 - 2 * shown), d = texts[active].style;
+    d.opacity = a.toFixed(3);                                         // on the text itself: nothing else has to be worked out again
+    d.transform = 'translateY(' + ((out ? -1 : 1) * rWay * (1 - a) * 20).toFixed(1) + 'px)';
     rRaf = active === want && shown === 1 ? 0 : requestAnimationFrame(glideRoles);
   }
+
+  // flow, for each role: where its text begins, where it stands when the role is chosen, and how high it must come to take over
+  var starts = [], edges = [], lines = [], aim = -1, aimEnd = 0;
+  var touched = false;                                                 // the visitor has done something
+  function letGo(){ touched = true; if(aim >= 0){ aim = -1; req(); } }  // a chosen role: its name stays black until the page has arrived
+  ['touchstart', 'wheel', 'keydown'].forEach(function(n){ window.addEventListener(n, letGo, { passive: true }); });
+
+  function layoutRoles(){
+    roles.classList.remove('flow'); roles.classList.add('pinned');
+    pinned = !reduce.matches && !phone.matches && Math.max.apply(null, texts.map(function(d){ return d.offsetHeight; })) + 24 <= rolesPin.clientHeight;
+    roles.classList.toggle('pinned', pinned); roles.classList.toggle('flow', !pinned);
+    active = -1; aim = -1;
+    if(pinned){ want = 0; shown = 1; setActive(0); return; }
+    starts = texts.map(function(d){ return d.offsetTop; });
+    names.forEach(function(h, k){
+      var s = getComputedStyle(h), y, low = screenH;
+      if(phone.matches){ y = parseFloat(s.top) + h.offsetHeight; low -= parseFloat(s.bottom); }      // under its name; it takes over halfway between the waiting names and its place
+      else y = parseFloat(getComputedStyle(document.getElementById('roles-title')).top);
+      edges[k] = y; lines[k] = y + (low - y) * (phone.matches ? 0.5 : 0.42);
+    });
+  }
   function updRoles(){
-    if(!pinned) return;
-    var n = tabs.length, p = clamp((68 - roles.getBoundingClientRect().top) / rolesRun());
+    var top = roles.getBoundingClientRect().top;
+    if(!pinned){
+      if(aim >= 0){ clearTimeout(aimEnd); aimEnd = setTimeout(letGo, 160); return; }
+      var i = 0; starts.forEach(function(y, k){ if(top + y <= lines[k]) i = k; });
+      setActive(i); return;
+    }
+    var n = tabs.length, p = clamp((68 - top) / rolesRun());
     want = Math.min(n - 1, Math.floor(p * n));
     if(want !== active && !rRaf){ rLast = performance.now(); rRaf = requestAnimationFrame(glideRoles); }
   }
+  function goToRole(k){
+    var top = roles.getBoundingClientRect().top + window.scrollY;
+    if(!pinned){ setActive(k); aim = k; }
+    window.scrollTo({ top: pinned ? top - 68 + (k + 0.5) / tabs.length * rolesRun() : top + starts[k] - edges[k] });
+    if(!pinned) updRoles();
+  }
+  tabs.forEach(function(t, k){ t.querySelector('.tab-head').addEventListener('click', function(){ goToRole(k); }); });
 
-  // ---- Path: pinned too; you stay in place while the line descends and the year + description swap
-  var path = document.getElementById('path');
-  var pYears = [].slice.call(path.querySelectorAll('.pt-y'));
+  // ---- Path: you stay in place while the line descends and the year + description swap
+  var path = document.getElementById('path'), pathPin = path.querySelector('.path-pin');
+  var pYearBox = path.querySelector('.pt-years'), pYears = [].slice.call(path.querySelectorAll('.pt-y'));
   var pItems = [].slice.call(path.querySelectorAll('.pe'));
   var pDots = [].slice.call(path.querySelectorAll('.pt-dot'));
-  var pLine = path.querySelector('.pt-line');
-  var PN = pItems.length, pActive = -1;
+  var pLine = path.querySelector('.pt-line'), pFill = path.querySelector('.pt-fill');
+  var PN = pItems.length, pActive = -1, pPinned = false;
   function setPath(i){
     if(i === pActive) return;
     pActive = i;
@@ -809,6 +814,7 @@
     });
     pItems.forEach(function(el, k){ if(k === i) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
     pDots.forEach(function(d, k){ d.classList.toggle('lit', k <= i); if(k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
+    placePath(i);
   }
   // The trail: a step you have passed keeps its year and title, in grey, at its own point
   pDots.forEach(function(d, k){
@@ -818,42 +824,70 @@
     d.appendChild(s);
   });
   // Passed points stack from the top, the open step sits in the middle (lower when the trail needs the room),
-  // the points to come wait at the bottom
-  var pStage = path.querySelector('.pt-stage'), pKey = '', pC = 0, pHalf = 0;
-  function layoutPath(i){
-    var H = pLine.clientHeight, half = Math.max(pItems[i].offsetHeight, 130) / 2, key = [i, H, half].join();
-    if(key === pKey || !H) return;
-    pKey = key; pHalf = half;
-    var step = Math.max(30, Math.min(48, H * 0.085));
-    pC = Math.max(H / 2, i ? 8 + (i - 1) * step + 38 + half : 0);
-    var left = PN - 1 - i, from = pC + half + 14, gap = left ? Math.min(step, (H - from) / left) : 0;
-    pStage.style.setProperty('--c', pC.toFixed(1) + 'px');
+  // the points to come wait at the bottom. On phones the year stands above its text and its point beside the year.
+  var pStage = path.querySelector('.pt-stage'), pH = 0, pHigh = [], pStep = 0, pLead = 0, pEye = 0, pC = 0, pEnd = 0, pGap = 0;
+  function layoutPath(){
+    path.classList.add('pinned'); pStage.classList.remove('tight');
+    var above = phone.matches ? pYearBox.offsetHeight : 0, b = pYears[0].querySelector('b');
+    pEye = above ? b.offsetTop + b.offsetHeight / 2 : 0;
+    pH = pLine.clientHeight;
+    pHigh = pItems.map(function(el){ return above ? above + el.offsetHeight : Math.max(el.offsetHeight, 130); });
+    function fits(){ return pHigh.every(function(h, i){ return stackTo(i) + h <= pH; }); }
+    pStep = Math.max(30, Math.min(48, pH * 0.085)); pLead = 38;
+    while(!fits() && pStep > 24) pStep = Math.max(24, pStep - 1);         // little room: the trail moves closer together
+    if(!fits()){ pStep = 12; pLead = 22; pStage.classList.add('tight'); }  // very little: only its points
+    pPinned = !reduce.matches && fits();
+    // phones: where the first space between the waiting points fits at every step, they keep their places until it is their turn
+    pGap = 0; if(pEye && pPinned && pItems.every(function(el, i){ return i === PN - 1 || gapAt(i) >= gapAt(0); })) pGap = gapAt(0);
+    path.classList.toggle('pinned', pPinned);
+    pActive = -1;
+    if(!pPinned){ pItems.forEach(function(el){ el.removeAttribute('aria-hidden'); }); pFill.style.transform = ''; }
+  }
+  function stackTo(i){ return i ? 8 + (i - 1) * pStep + pLead : 0; }        // where the open step can begin under its trail
+  function topOf(i){ return Math.max((pH - pHigh[i]) / 2, stackTo(i)); }
+  function gapAt(i){ return Math.min(pStep, (pH - topOf(i) - pHigh[i] - 14) / (PN - 1 - i)); }      // between the points that wait below step i
+  function placePath(i){
+    var h = pHigh[i], top = topOf(i), dpr = window.devicePixelRatio || 1;
+    pC = top + (pEye || h / 2); pEnd = top + h;
+    var gap = pGap || (i < PN - 1 ? gapAt(i) : 0);
+    [pYearBox, pItems[i]].forEach(function(el){ el.style.setProperty('--at', (pEye ? top : pC).toFixed(1) + 'px'); });      // a step that leaves fades where it was
     pDots.forEach(function(d, k){
-      d.style.top = (k < i ? 8 + k * step : k === i ? pC : H - (PN - 1 - k) * gap).toFixed(1) + 'px';
+      var y = k < i ? 8 + k * pStep : k === i ? pC : pH - (PN - 1 - k) * gap;
+      d.style.translate = '0 ' + Math.round(y * dpr) / dpr + 'px';
       d.classList.toggle('past', k < i);
     });
   }
-  function resetPath(){
-    pKey = '';
-    pItems.forEach(function(el){ el.removeAttribute('aria-hidden'); });
-    pLine.style.removeProperty('--fill');
-  }
-  // phones: each diploma plays once, when it comes into view
+  // not pinned: each diploma plays once, when it comes into view
   var dipSeen = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.closest('.pe').classList.add('seen'); dipSeen.unobserve(e.target); } }); }, { threshold: 0.8 });
   [].forEach.call(path.querySelectorAll('.dip'), function(d){ dipSeen.observe(d); });
-  function pathRun(){ return path.offsetHeight - window.innerHeight; }
-  function updPath(){
-    if(!pinned) return;
-    var p = clamp(-path.getBoundingClientRect().top / pathRun());
+  function pathRun(){ return path.offsetHeight - pathPin.offsetHeight; }
+  function pathAt(){ return pPinned ? clamp(-path.getBoundingClientRect().top / pathRun()) : 0; }
+  function updPath(p){
+    if(!pPinned) return;
     var i = Math.min(PN - 1, Math.floor(p * PN));
-    setPath(i); layoutPath(i);
-    pLine.style.setProperty('--fill', clamp((pC + (i < PN - 1 ? (p * PN - i) * pHalf : 0)) / pLine.clientHeight).toFixed(4));
+    setPath(i);
+    pFill.style.transform = 'scaleY(' + clamp((pC + (i < PN - 1 ? (p * PN - i) * (pEnd - pC) : 0)) / pH).toFixed(4) + ')';
   }
   pDots.forEach(function(d, k){
     d.addEventListener('click', function(){
       var top = path.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: top + (k + 0.5) / PN * pathRun() });
     });
+  });
+
+  // both scenes are measured again when the width, the language or the letters change (not when a phone's bars slide away)
+  var sceneKey = '';
+  function layoutScenes(){
+    screenH = low.offsetHeight;
+    var key = [window.innerWidth, screenH, root.lang, reduce.matches, phone.matches, document.fonts && document.fonts.status].join();
+    if(key === sceneKey) return;
+    sceneKey = key; layoutRoles(); layoutPath(); updRoles(); updPath(pathAt());
+  }
+  // a direct link (.../#projects) is aimed at before the font has come; with the font the texts above are taller: aim once more
+  if(document.fonts) document.fonts.ready.then(function(){
+    layoutScenes();
+    var come = performance.getEntriesByType('navigation')[0], to = /^#(roles|path|projects)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if(to && !touched && come && come.type === 'navigate') to.scrollIntoView();
   });
 
   // ---- Projects: each one is a folder, one open at a time, its content under its row
@@ -906,6 +940,11 @@
   projs.forEach(function(p){
     p.querySelector('.folder').addEventListener('click', function(){ if(p.classList.contains('open')) closeProj(p); else openProj(p, 'click'); });
   });
+  // no mouse: the folders in the middle of the screen open a little by themselves
+  if(window.matchMedia('(hover: none)').matches){
+    var middle = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.closest('.proj').classList.toggle('near', e.isIntersecting); }); }, { rootMargin: '-46% 0px -44% 0px' });
+    projs.forEach(function(p){ middle.observe(p.querySelector('.fd')); });
+  }
   // the rows change with the width of the window
   window.addEventListener('resize', function(){ projs.forEach(function(p){ if(p.classList.contains('open')){ calm(projs, false); calm(rowOf(p), true); } }); });
   // a link to a project also opens it
@@ -918,23 +957,24 @@
 
   // ---- Active link in the nav
   var spyIds = Object.keys(navAnchors);
-  function updSpy(vh){
-    var cur = null;
-    spyIds.forEach(function(id){ var s = document.getElementById(id); if(s && s.getBoundingClientRect().top <= vh * 0.5) cur = id; });
+  function spyAt(y){ return spyIds.filter(function(id){ var s = document.getElementById(id); return s && s.getBoundingClientRect().top <= y; }).pop(); }
+  function updSpy(cur){
     spyIds.forEach(function(id){ navAnchors[id].classList.toggle('active', id === cur); });
   }
 
   var ticking = false;
   function frame(){
     ticking = false;
-    var vh = window.innerHeight;
+    var cur = spyAt(window.innerHeight * 0.5), p = pathAt();          // measured first, then changed: the page is worked out once per step
     nav.classList.toggle('scrolled', window.scrollY > 20); showDock();
-    updRoles(); updPath(vh); updSpy(vh);
+    updRoles(); updPath(p); updSpy(cur);
   }
   function req(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', req, {passive:true});
-  window.addEventListener('resize', function(){ layoutRoles(); req(); });
-  layoutRoles(); frame();
+  window.addEventListener('resize', function(){ layoutScenes(); req(); });
+  // Safari: while a turned phone sends 'resize', phone.matches still has the old value. The new one comes with 'change', before it draws
+  [phone, reduce].forEach(function(m){ if(m.addEventListener) m.addEventListener('change', function(){ layoutScenes(); req(); }); });
+  layoutScenes(); frame();
 })();
 </script>
 
@@ -965,7 +1005,7 @@
     list.textContent = '';
     var some = items.length > 0;
     empty.hidden = some; back.hidden = !some; avgEl.hidden = !some;
-    if(panel.hidden) view(!some);   // never take the form away from somebody who is writing
+    if(!panel.open) view(!some);   // never take the form away from somebody who is writing
     if(!some) return;
     var avg = items.reduce(function(t, x){ return t + x.stars; }, 0) / items.length, a = avg.toFixed(1), n = items.length;
     sum.textContent = ''; two(avgEl, a, a.replace('.', ','));
@@ -981,20 +1021,24 @@
       li.appendChild(stars(x.stars)); li.appendChild(p); li.appendChild(by); list.appendChild(li);
     });
   }
-  // the tab opens the window; the window shows the messages, or the form
-  var open = document.getElementById('fbOpen'), panel = document.getElementById('fbPanel'), avgEl = document.getElementById('fbAvg'), back = document.getElementById('fbBack');
-  open.hidden = !FEEDBACK_URL && location.protocol !== 'file:';
-  function view(write){ document.getElementById('fbNew').hidden = !write; document.getElementById('fbRead').hidden = write; panel.scrollTop = 0; }
-  function toggle(on){
-    panel.hidden = !on; open.setAttribute('aria-expanded', String(on));
-    if(on) panel.focus({preventScroll:true}); else if(panel.contains(document.activeElement) || document.activeElement === document.body) open.focus({preventScroll:true});
-  }
-  open.addEventListener('click', function(){ toggle(panel.hidden); });
-  document.getElementById('fbClose').addEventListener('click', function(){ open.focus({preventScroll:true}); toggle(false); });
-  document.getElementById('fbWrite').addEventListener('click', function(){ view(true); panel.focus({preventScroll:true}); });
-  back.addEventListener('click', function(){ view(false); panel.focus({preventScroll:true}); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !panel.hidden){ open.focus({preventScroll:true}); toggle(false); } });
-  document.addEventListener('pointerdown', function(e){ if(!panel.hidden && !panel.contains(e.target) && !open.contains(e.target) && !e.target.closest('.nav')){ panel.hidden = true; open.setAttribute('aria-expanded', 'false'); } });
+  // the tab opens a modal; it shows the messages, or the form. The page behind does not move (html.modal)
+  var open = document.getElementById('fbOpen'), panel = document.getElementById('fbPanel'), box = panel.querySelector('.fb-body'), avgEl = document.getElementById('fbAvg'), back = document.getElementById('fbBack'), out = false;
+  open.hidden = !panel.showModal || (!FEEDBACK_URL && location.protocol !== 'file:');
+  function look(){ box.focus({preventScroll:true}); }   // not the first field: on a phone the keyboard would come up
+  function view(write){ document.getElementById('fbNew').hidden = !write; document.getElementById('fbRead').hidden = write; box.scrollTop = 0; }
+  open.addEventListener('click', function(){ document.documentElement.classList.add('modal'); panel.showModal(); look(); });
+  // X, Escape or a click beside it close it, and what was written stays. Pressed inside and let go outside (text marked with the mouse) is no click beside it
+  function beside(e){ var r = panel.getBoundingClientRect(); return e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); }
+  panel.addEventListener('close', function(){ document.documentElement.classList.remove('modal'); open.focus({preventScroll:true}); });
+  document.getElementById('fbClose').addEventListener('click', function(){ panel.close(); });
+  panel.addEventListener('pointerdown', function(e){ out = beside(e); });
+  panel.addEventListener('click', function(e){ if(out && beside(e)) panel.close(); });
+  // more above or below: a fine line there
+  function edges(){ var y = box.scrollTop; panel.classList.toggle('up', y > 2); panel.classList.toggle('more', box.scrollHeight - box.clientHeight - y > 2); }
+  box.addEventListener('scroll', edges, {passive:true});
+  if(window.ResizeObserver){ var sizes = new ResizeObserver(edges); [box, document.getElementById('fbNew'), document.getElementById('fbRead')].forEach(function(e){ sizes.observe(e); }); }
+  document.getElementById('fbWrite').addEventListener('click', function(){ view(true); look(); });
+  back.addEventListener('click', function(){ view(false); look(); });
   window.nouhaFeedback = { show: show };
   form.addEventListener('change', function(){
     var c = form.querySelector('[name=stars]:checked');
@@ -1033,6 +1077,6 @@
 })();
 </script>
 <script src="js/rig.js?v=20261230e"></script>
-<script src="js/rig-live.js?v=20261231a"></script>
+<script src="js/rig-live.js?v=20261231e"></script>
 </body>
 </html>
